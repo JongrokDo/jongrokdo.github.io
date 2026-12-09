@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,112 +10,207 @@
   <meta property="og:description" content="Neuroscientist studying how the brain holds information over time — from human EEG to single neurons in the mouse.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://jongrokdo.github.io/">
+  <meta property="og:image" content="https://jongrokdo.github.io/images/profile.jpg">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.replace("no-js","js")</script>
 </head>
 <body>
-<main class="page">
 
-  <!-- ===== 소개 ===== -->
-  <header class="bio">
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="#">Jongrok Do</a>
+    <ul>
+      <li><a href="#news">News</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li class="hide-sm"><a href="#background">Background</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ===== 소개 ===== -->
+<header class="hero">
+  <svg class="traj" viewBox="0 0 460 360" fill="none" aria-hidden="true">
+    <g stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+      <path d="M20 300 C 90 280, 120 200, 190 190 S 300 230, 330 160 S 400 60, 440 40"/>
+      <path d="M20 312 C 100 300, 140 230, 200 222 S 310 270, 350 210 S 420 130, 445 110" opacity=".6"/>
+      <path d="M20 288 C 80 250, 110 170, 180 158 S 280 180, 310 110 S 370 30, 420 18" opacity=".6"/>
+      <path d="M20 324 C 110 320, 160 270, 215 262 S 320 310, 370 270 S 430 210, 450 190" opacity=".35"/>
+      <path d="M20 276 C 70 222, 100 140, 170 128 S 262 130, 290 70 S 340 10, 380 4" opacity=".35"/>
+    </g>
+  </svg>
+  <div class="wrap hero-grid">
     <div class="bio-text">
+      <div class="kicker">Systems &amp; cognitive neuroscience</div>
       <h1>Jongrok Do <span class="ko">도종록</span></h1>
+      <p class="lede">I study how the brain holds information over time — how a memory or a decision unfolds as a trajectory of neural activity, from the human EEG down to single neurons in the mouse.</p>
       <p>
-        I'm a neuroscientist joining <a href="https://sites.google.com/view/youngjujo">YoungJu Jo's lab</a> at
+        I'm joining <a href="https://sites.google.com/view/youngjujo">YoungJu Jo's lab</a> at
         <a href="https://www.berkeley.edu/">UC Berkeley</a>.
-        I study how the brain holds information over time — how a memory or a decision unfolds as a
-        trajectory of neural activity.
-      </p>
-      <p>
         I did my graduate research at <a href="https://www.kaist.ac.kr/">KAIST</a> and the
-        <a href="https://www.ibs.re.kr/ccs/">Center for Cognition and Sociality</a> at the Institute for Basic Science (IBS),
-        first with <a href="https://scholar.google.com/scholar?q=Yee-Joon+Kim+IBS">Yee-Joon Kim</a> on human EEG,
-        then with <a href="https://scholar.google.com/scholar?q=Doyun+Lee+IBS">Doyun Lee</a> on large-scale
-        Neuropixels recordings in behaving mice.
+        <a href="https://www.ibs.re.kr/ccs/">Center for Cognition and Sociality</a>, Institute for Basic Science (IBS).
       </p>
-      <p class="links">
-        <a href="https://scholar.google.com/citations?user=87flz6gAAAAJ">Google Scholar</a> /
-        <a href="https://orcid.org/0000-0001-9687-9109">ORCID</a> /
-        <a href="https://github.com/JongrokDo">GitHub</a>
-      </p>
+      <div class="links">
+        <a href="https://scholar.google.com/citations?user=87flz6gAAAAJ">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zm-6.18 9.4V16L12 19.4 18.18 16v-3.6L12 15.8l-6.18-3.4z"/></svg>Google Scholar</a>
+        <a href="https://orcid.org/0000-0001-9687-9109">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM8.3 17.1H6.9V8.3h1.4v8.8zM7.6 7.3a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8zm9.9 5.4c0 2.6-1.9 4.4-4.6 4.4h-3V8.3h3c2.8 0 4.6 1.8 4.6 4.4zm-1.4 0c0-1.9-1.2-3.2-3.3-3.2h-1.5v6.3h1.5c2 0 3.3-1.3 3.3-3.1z"/></svg>ORCID</a>
+        <a href="https://github.com/JongrokDo">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>GitHub</a>
+        <a href="mailto:jongrok.do@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
+      </div>
     </div>
     <div class="bio-photo">
-      <!-- 사진을 images/profile.jpg 로 넣으면 아래 글자 동그라미 대신 사진이 보인다 -->
+      <!-- 사진은 images/profile.jpg. 없으면 글자 동그라미가 대신 나온다 -->
       <img src="images/profile.jpg" alt="Jongrok Do" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'monogram',textContent:'JD'}))">
     </div>
-  </header>
+  </div>
+</header>
 
-  <!-- ===== 연구 ===== -->
-  <section>
+<!-- ===== 요약 숫자 ===== -->
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><b data-count="6">6</b><span>Publications</span></div>
+    <div class="stat"><b data-count="3">3</b><span>First-author papers</span></div>
+    <div class="stat"><b data-count="2">2</b><span>Species · human &amp; mouse</span></div>
+    <div class="stat"><b>EEG · Neuropixels</b><span>From scalp to single neurons</span></div>
+  </div>
+</div>
+
+<main>
+
+<!-- ===== 소식 =====  새 소식은 맨 위에 <li> 하나. 6개 넘으면 오래된 것부터 지운다 -->
+<section id="news">
+  <div class="wrap">
+    <h2>News</h2>
+    <ul class="news">
+      <li><span class="d">2026</span><span>Joining <a href="https://sites.google.com/view/youngjujo">YoungJu Jo's lab</a> at UC Berkeley.</span></li>
+      <li><span class="d">Jul 2024</span><span>Our paper on choice-dependent delta-band neural trajectories is out in <a href="https://doi.org/10.1016/j.isci.2024.110173"><i>iScience</i></a>.</span></li>
+      <li><span class="d">Feb 2024</span><span>Ultrasound-induced brainwave entrainment paper published in <a href="https://doi.org/10.1126/sciadv.adk3198"><i>Science Advances</i></a>.</span></li>
+      <li><span class="d">Dec 2023</span><span>Automated licking-bias correction for faster task learning, out in <a href="https://doi.org/10.1038/s41598-023-49862-z"><i>Scientific Reports</i></a>.</span></li>
+      <li><span class="d">May 2023</span><span>Hippocampal representations of social identity and reward, published in <a href="https://doi.org/10.1038/s41467-023-38338-3"><i>Nature Communications</i></a>.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== 연구 ===== -->
+<section id="research">
+  <div class="wrap">
     <h2>Research</h2>
-    <p>
-      My work follows one question across two species: <em>what does it look like, in neural activity, to keep
-      something in mind?</em> I started with time-resolved EEG in humans, decoding how perceptual averages and
-      category decisions evolve as neural trajectories. I then moved to mice, where I built automated training for
-      working-memory tasks and recorded large populations of single neurons with Neuropixels — carrying the same
-      state-space view of neural dynamics from one scale to the other.
-    </p>
-  </section>
+    <p class="intro">My work follows one question across two species: <em>what does it look like, in neural activity, to keep something in mind?</em> I started with time-resolved EEG in humans and now record large populations of single neurons in behaving mice, carrying the same state-space view of neural dynamics from one scale to the other.</p>
+    <div class="themes">
+      <div class="theme">
+        <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 34 C14 34 16 18 24 18 S34 30 42 12"/><circle cx="42" cy="12" r="3" fill="currentColor"/><path d="M6 40h36" opacity=".35"/></svg>
+        <span class="tag">Mouse · Neuropixels</span>
+        <h3>Working memory in neural populations</h3>
+        <p>Large-scale Neuropixels recordings in mice performing an olfactory working-memory task, to track how odor information is held and compared across a delay.</p>
+      </div>
+      <div class="theme">
+        <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="10" y="8" width="6" height="18" rx="2"/><rect x="32" y="8" width="6" height="18" rx="2"/><circle cx="13" cy="32" r="2.5" fill="currentColor"/><circle cx="35" cy="32" r="2.5" fill="currentColor"/><path d="M8 42h32" opacity=".35"/></svg>
+        <span class="tag">Mouse · Behavior</span>
+        <h3>Automated behavioral training</h3>
+        <p>Training systems that correct licking bias on the fly, so mice learn a two-choice delayed match-to-sample task faster and more reliably.</p>
+      </div>
+      <div class="theme">
+        <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 26 l6 0 3-8 4 16 4-22 4 20 3-10 3 4 13 0"/></svg>
+        <span class="tag">Human · EEG</span>
+        <h3>Representational dynamics of decisions</h3>
+        <p>How perceptual averages and semantic category decisions unfold as neural trajectories in the human brain, decoded from EEG over time.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <!-- ===== 논문 =====  새 논문은 맨 위에 <li> 하나를 복사해 넣는다 -->
-  <section>
+<!-- ===== 논문 =====  새 논문은 맨 위에 <li> 하나를 복사해 넣는다. 그림은 images/pubs/ -->
+<section id="publications">
+  <div class="wrap">
     <h2>Publications</h2>
     <ol class="pubs">
       <li>
-        <span class="yr">2024</span>
+        <img class="thumb" src="images/pubs/isci2024.svg" alt="">
         <div>
           <a class="t" href="https://doi.org/10.1016/j.isci.2024.110173">Choice-dependent delta-band neural trajectory during semantic category decision making in the human brain</a>
           <div class="au"><b>Jongrok Do</b>, Oliver James, Yee-Joon Kim</div>
           <div class="j"><i>iScience</i>, 2024</div>
+          <div class="btns"><span class="first">First author</span><a href="https://doi.org/10.1016/j.isci.2024.110173">Paper</a></div>
         </div>
       </li>
       <li>
-        <span class="yr">2024</span>
+        <img class="thumb" src="images/pubs/sciadv2024.svg" alt="">
         <div>
           <a class="t" href="https://doi.org/10.1126/sciadv.adk3198">Long-lasting forms of plasticity through patterned ultrasound-induced brainwave entrainment</a>
           <div class="au">Ho-Jeong Kim, Tien Thuy Phan, Keunhyung Lee, Jeong Sook Kim, Sang-Yeong Lee, Jung Moo Lee, <b>Jongrok Do</b>, Doyun Lee, Sung-Phil Kim, Kyu Pil Lee, Jinhyoung Park, C. Justin Lee, Joo Min Park</div>
           <div class="j"><i>Science Advances</i>, 2024</div>
+          <div class="btns"><a href="https://doi.org/10.1126/sciadv.adk3198">Paper</a></div>
         </div>
       </li>
       <li>
-        <span class="yr">2023</span>
+        <img class="thumb" src="images/pubs/scirep2023.svg" alt="">
         <div>
           <a class="t" href="https://doi.org/10.1038/s41598-023-49862-z">Automating licking bias correction in a two-choice delayed match-to-sample task to accelerate learning</a>
           <div class="au"><b>Jongrok Do</b>, Min Whan Jung, Doyun Lee</div>
           <div class="j"><i>Scientific Reports</i>, 2023</div>
+          <div class="btns"><span class="first">First author</span><a href="https://doi.org/10.1038/s41598-023-49862-z">Paper</a></div>
         </div>
       </li>
       <li>
-        <span class="yr">2023</span>
+        <img class="thumb" src="images/pubs/natcomm2023.svg" alt="">
         <div>
           <a class="t" href="https://doi.org/10.1038/s41467-023-38338-3">Dynamic and stable hippocampal representations of social identity and reward expectation support associative social memory in male mice</a>
           <div class="au">Eunji Kong, Kyu-Hee Lee, <b>Jongrok Do</b>, Pilhan Kim, Doyun Lee</div>
           <div class="j"><i>Nature Communications</i>, 2023</div>
+          <div class="btns"><a href="https://doi.org/10.1038/s41467-023-38338-3">Paper</a></div>
         </div>
       </li>
       <li>
-        <span class="yr">2022</span>
+        <img class="thumb" src="images/pubs/jneuro2022.svg" alt="">
         <div>
           <a class="t" href="https://doi.org/10.1523/JNEUROSCI.0628-21.2021">The representational dynamics of sequential perceptual averaging</a>
           <div class="au"><b>Jongrok Do</b>, Kang Yong Eo, Oliver James, Joonyeol Lee, Yee-Joon Kim</div>
           <div class="j"><i>Journal of Neuroscience</i>, 2022</div>
+          <div class="btns"><span class="first">First author</span><a href="https://doi.org/10.1523/JNEUROSCI.0628-21.2021">Paper</a></div>
         </div>
       </li>
       <li>
-        <span class="yr">2018</span>
+        <img class="thumb" src="images/pubs/jov2018.svg" alt="">
         <div>
           <a class="t" href="https://doi.org/10.1167/18.10.1057">Representational dynamics of perceptual mean of sequentially presented objects varies with sequence variability</a>
           <div class="au"><b>Jongrok Do</b>, Kang Yong Eo, Oliver James, Sangkyu Son, Joonyeol Lee, Yee-Joon Kim</div>
           <div class="j"><i>Journal of Vision</i> (VSS abstract), 2018</div>
+          <div class="btns"><a href="https://doi.org/10.1167/18.10.1057">Abstract</a></div>
         </div>
       </li>
     </ol>
-  </section>
+  </div>
+</section>
+
+<!-- ===== 이력 ===== -->
+<section id="background">
+  <div class="wrap">
+    <h2>Background</h2>
+    <ul class="timeline">
+      <li><div class="dot"></div><div><b>UC Berkeley</b> — YoungJu Jo Lab<span>Neurotechnology for measuring and controlling neural dynamics in behaving animals</span></div></li>
+      <li><div class="dot"></div><div><b>IBS Center for Cognition and Sociality</b> — Doyun Lee Lab<span>Neuropixels electrophysiology and automated behavior in mice</span></div></li>
+      <li><div class="dot"></div><div><b>IBS Center for Cognition and Sociality</b> — Yee-Joon Kim Group<span>EEG/MEG studies of perceptual averaging and decision making in humans</span></div></li>
+      <li><div class="dot"></div><div><b>KAIST</b><span>Graduate study, Department of Biological Sciences</span></div></li>
+    </ul>
+  </div>
+</section>
 
 </main>
-<footer>© 2026 Jongrok Do</footer>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Jongrok Do</span>
+    <span><a href="mailto:jongrok.do@gmail.com">jongrok.do@gmail.com</a></span>
+  </div>
+</footer>
+
+<script src="main.js"></script>
 </body>
 </html>

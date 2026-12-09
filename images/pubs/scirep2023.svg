@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160"><rect width="240" height="160" fill="#eaf3f1"/>
+<rect x="30" y="24" width="10" height="40" rx="3" fill="#3d405b"/><rect x="78" y="24" width="10" height="40" rx="3" fill="#3d405b"/>
+<circle cx="35" cy="70" r="5" fill="#1f6f6b"/><circle cx="83" cy="70" r="5" fill="#e07a5f"/>
+<text x="27" y="96" font-family="Inter,Arial" font-size="12" fill="#3d405b">L</text><text x="77" y="96" font-family="Inter,Arial" font-size="12" fill="#3d405b">R</text>
+<line x1="120" y1="80" x2="220" y2="80" stroke="#3d405b" stroke-width="1" stroke-dasharray="3 4" opacity=".5"/>
+<polyline points="120,34 140,46 160,62 180,74 200,79 220,80" fill="none" stroke="#e07a5f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="120,128 140,114 160,98 180,87 200,82 220,80" fill="none" stroke="#1f6f6b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="120" y="150" font-family="Inter,Arial" font-size="12" fill="#3d405b" opacity=".7">bias → 0</text></svg>
