@@ -17,7 +17,7 @@
   });
 
   // 2) 스크롤하면 떠오르기 — 같은 묶음 안에서는 차례로
-  var targets = document.querySelectorAll('section h2, .intro, .note, .news li, .topic-head, .pubs > li, .talks > li, .timeline li, .stat');
+  var targets = document.querySelectorAll('section h2, .intro, .note, .news li, .topic-head, .pubs > li, .conf, .timeline li, .stat');
   if (calm || !hasIO) {
     targets.forEach(function (el) { el.classList.add('in'); });
   } else {
@@ -32,6 +32,10 @@
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
     targets.forEach(function (el) { io.observe(el); });
+    // 메뉴로 건너뛸 때는 지나가는 구역이 빈 화면으로 보이지 않게 전부 바로 보인다
+    function showAll() { targets.forEach(function (el) { el.style.transition = 'none'; el.classList.add('in'); }); }
+    document.querySelectorAll('a[href^="#"]').forEach(function (a) { a.addEventListener('click', showAll); });
+    if (location.hash) showAll();
   }
 
   // 3) 숫자 올라가기
