@@ -88,7 +88,7 @@ GitHub Pages 설정: 저장소 Settings → Pages → 「Deploy from a branch」
 
 ## 종록 확인 필요(2026-12-10 기준)
 
-- 버클리 직함(박사후연구원 등)과 시작 시기 — 지금은 「joining YoungJu Jo's lab」
+- 버클리 직함(박사후연구원 등) — 시작은 2027년(종록 2026-12-10). 센터 이름은 IBS Center for Memory and Glioscience(예전 Center for Cognition and Sociality, 소개에 한 번만 예전 이름 병기)
 - KAIST 학위(박사 받은 해)
 - 이력(Background) 연도 — 지금 연도는 논문·발표 연도로 잡은 것이다(Doyun Lee Lab 2023–2026, Yee-Joon Kim Group 2018–2024)
 - 2015 한국심리학회 발표의 공저자 영문 이름
