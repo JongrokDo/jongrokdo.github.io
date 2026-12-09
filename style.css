@@ -1,0 +1,61 @@
+:root {
+  --bg: #fdfcfa;
+  --ink: #1d2430;
+  --muted: #5f6877;
+  --line: #e6e2da;
+  --accent: #1f6f6b;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: Inter, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #14181e; --ink: #e8e6e1; --muted: #9aa3b0; --line: #2a313b; --accent: #6cc2bb; }
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.7 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.page { max-width: 800px; margin: 0 auto; padding: 72px 24px 24px; }
+
+/* 소개 */
+.bio { display: grid; grid-template-columns: 1fr 200px; gap: 48px; align-items: center; }
+.bio h1 { font-family: var(--serif); font-weight: 600; font-size: 40px; line-height: 1.15; margin: 0 0 20px; letter-spacing: -.01em; }
+.bio h1 .ko { font-family: var(--sans); font-size: 18px; font-weight: 500; color: var(--muted); margin-left: 8px; letter-spacing: 0; }
+.bio p { margin: 0 0 14px; }
+.bio .links { margin-top: 20px; font-weight: 500; }
+.bio-photo img, .bio-photo .monogram { width: 200px; height: 200px; border-radius: 50%; object-fit: cover; display: block; }
+.bio-photo .monogram { display: grid; place-items: center; background: var(--accent); color: var(--bg);
+  font-family: var(--serif); font-size: 64px; font-weight: 600; letter-spacing: .02em; }
+
+/* 구역 */
+section { margin-top: 56px; }
+h2 { font-family: var(--serif); font-weight: 600; font-size: 24px; margin: 0 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+
+/* 논문 */
+.pubs { list-style: none; margin: 0; padding: 0; }
+.pubs li { display: grid; grid-template-columns: 56px 1fr; gap: 12px; padding: 14px 0; }
+.pubs .yr { color: var(--muted); font-size: 15px; padding-top: 1px; }
+.pubs .t { font-family: var(--serif); font-size: 17.5px; font-weight: 600; line-height: 1.4; color: var(--ink); }
+.pubs .t:hover { color: var(--accent); }
+.pubs .au { font-size: 14.5px; color: var(--muted); margin-top: 3px; line-height: 1.55; }
+.pubs .au b { color: var(--ink); font-weight: 600; }
+.pubs .j { font-size: 14.5px; color: var(--muted); }
+.pubs .j i { color: var(--ink); }
+
+footer { max-width: 800px; margin: 48px auto 0; padding: 24px 24px 48px; color: var(--muted); font-size: 13.5px; border-top: 1px solid var(--line); }
+
+@media (max-width: 640px) {
+  .page { padding-top: 40px; }
+  .bio { grid-template-columns: 1fr; gap: 24px; }
+  .bio-photo { order: -1; }
+  .bio-photo img, .bio-photo .monogram { width: 120px; height: 120px; font-size: 40px; }
+  .bio h1 { font-size: 32px; }
+  .pubs li { grid-template-columns: 1fr; gap: 0; }
+}
+@media print {
+  body { background: #fff; color: #000; font-size: 11pt; }
+  a { color: #000; }
+  .page { padding-top: 0; }
+  .bio-photo .monogram { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
