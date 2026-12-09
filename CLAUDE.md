@@ -28,7 +28,7 @@
 
 | 파일 | 무엇 |
 |---|---|
-| `index.html` | 페이지 전부 — 소개, 요약 숫자, 소식(News), 연구와 논문(Research & Publications — 주제마다 설명 한 단락 + 그 주제 논문), 이력(Background). 내용은 여기만 고친다 |
+| `index.html` | 페이지 전부 — 소개, 요약 숫자, 소식(News), 연구와 논문(Research & Publications — 주제마다 설명 한 단락 + 그 주제 논문), CV(Positions·Education·Talks·Posters·Skills — 종록 CV 2025-01 판을 옮긴 것, 2026-12-10 Background 구역을 여기로 합침). 내용은 여기만 고친다 |
 | `style.css` | 모양 — 색·글꼴·간격. 색은 맨 위 `:root` 변수에서 바꾼다(밝은 화면·어두운 화면 둘 다) |
 | `main.js` | 작은 기능 — 바깥 링크 새 탭, 스크롤하면 떠오르기, 숫자 올라가기, 논문 인용 수(OpenAlex 에서 열 때마다 받음), 그림 누르면 크게 보기 창, 위 메뉴 밑줄. 대상은 CSS 선택자로 자동으로 잡으니 글을 더해도 손댈 필요 없다 |
 | `favicon.svg` | 브라우저 탭 아이콘 |
@@ -68,7 +68,7 @@ GitHub Pages 설정: 저장소 Settings → Pages → 「Deploy from a branch」
   - 위 요약 숫자(`data-count`)와 소식(News) 한 줄도 같이 고친다 본인 이름은 `<b>Jongrok Do</b>`. 제1저자·공동 제1저자 표시는 종록이 원할 때 저자 이름 뒤 `*` 와 목록 아래 설명 한 줄로 한다. 프리프린트는 `bioRxiv` 링크로 같은 모양에 넣는다.
 - **사진 넣기:** 사진 파일을 `images/profile.jpg` 로 저장하면 끝이다. 다른 이름을 쓰면 `index.html` 의 `<img src>` 도 바꾼다. 사진은 종록이나 길록이 고른 것만 넣는다.
 - **학회 초록·발표 추가:** 맞는 주제 끝의 `Conference abstracts`(`<div class="conf">`) 목록에 `<li>` 한 줄. 발표 자료(슬라이드·포스터 PDF)가 생기면 `files/` 에 두고 제목을 그 파일로 링크한다(공개해도 되는 것만). 따로 「Talks」 구역은 두지 않는다 — 2건뿐이라 메뉴로 가도 빈약해서 뺐다(길록 2026-12-10). 공개할 발표 자료가 여럿 쌓이면 그때 구역을 만든다.
-- **CV 넣기:** `cv.pdf` 를 루트에 두고 소개 아래 링크 줄(`Google Scholar / ORCID / GitHub`)에 `<a href="cv.pdf">CV</a>` 를 더한다.
+- **CV:** 메뉴 「CV」 구역(`#cv`)에 웹 양식으로 옮겨 두었다. 학회 발표는 Talks(구두)·Posters 목록 맨 위에 `<li>` 한 줄. 논문은 CV 에 다시 쓰지 않는다(위 Research 와 겹침). 종록의 CV PDF 에는 전화번호·주소가 있어 그대로 올리지 않는다 — PDF 를 올리려면 그것들을 뺀 판을 종록에게 받는다.
 - **소식(News):** `<ul class="news">` 맨 위에 `<li>` 하나(날짜 + 한 줄). 6개 넘으면 오래된 것부터 지운다.
 - **깃허브 링크:** 지금은 공개 코드가 없어 위 링크 줄에 깃허브를 넣지 않았다(빈 저장소로 가면 손해). 분석 코드를 공개하면 Google Scholar·ORCID 옆에 더한다.
 - **연락처:** 지금 메일은 `jongrok.do@gmail.com`(IBS 연구실 페이지에 이미 공개된 주소)이다. 위 링크 줄의 Email 과 맨 아래 두 곳에 있다. 버클리 메일이 생기면 두 곳을 같이 바꾼다.
@@ -90,7 +90,6 @@ GitHub Pages 설정: 저장소 Settings → Pages → 「Deploy from a branch」
 
 - 버클리 직함(박사후연구원 등) — 시작은 2027년(종록 2026-12-10). 센터 이름은 IBS Center for Memory and Glioscience(예전 Center for Cognition and Sociality, 소개에 한 번만 예전 이름 병기)
 - KAIST 학위(박사 받은 해)
-- 이력(Background) 연도 — 지금 연도는 논문·발표 연도로 잡은 것이다(Doyun Lee Lab 2023–2026, Yee-Joon Kim Group 2018–2024)
 - 2015 한국심리학회 발표의 공저자 영문 이름
 - CV PDF, 발표 슬라이드·포스터
 - 새 모양을 넣으면 밝은 화면·어두운 화면(`prefers-color-scheme: dark`)·폰 폭 셋 다 본다.

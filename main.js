@@ -17,7 +17,7 @@
   });
 
   // 2) 스크롤하면 떠오르기 — 같은 묶음 안에서는 차례로
-  var targets = document.querySelectorAll('section h2, .intro, .note, .news li, .topic-head, .pubs > li, .conf, .timeline li, .stat');
+  var targets = document.querySelectorAll('section h2, .intro, .note, .news li, .topic-head, .pubs > li, .conf, .timeline li, .cv-block h3, .cv-list li, .chips, .cv-note, .cv-text, .stat');
   if (calm || !hasIO) {
     targets.forEach(function (el) { el.classList.add('in'); });
   } else {

@@ -144,6 +144,19 @@ button.thumb { cursor: zoom-in; }
 .timeline .when { font-size: 14px; font-weight: 600; color: var(--accent); padding-top: 1px; }
 .timeline span:not(.when) { display: block; color: var(--muted); font-size: 14.5px; }
 
+/* CV */
+.cv-block { margin: 0 0 34px; }
+.cv-block h3 { margin: 0 0 14px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.cv-note, .cv-text { color: var(--muted); font-size: 14px; margin: -8px 0 0; }
+.cv-text { margin: 0; font-size: 15px; }
+.cv-list { list-style: none; margin: 0; padding: 0; }
+.cv-list li { display: grid; grid-template-columns: 56px 1fr; gap: 12px; padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 14.5px; color: var(--muted); line-height: 1.6; }
+.cv-list li:last-child { border-bottom: 0; }
+.cv-list .yr { font-weight: 600; color: var(--accent); }
+.cv-list b { color: var(--ink); font-weight: 600; }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li { padding: 5px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-size: 14px; }
+
 footer { margin-top: 64px; border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--muted); font-size: 13px; }
 footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 
@@ -197,6 +210,7 @@ dialog#lightbox[open]::backdrop { animation: fade-in .25s ease-out; }
   .timeline li { grid-template-columns: 20px 1fr; }
   .timeline li > div:last-child { grid-column: 2; }
   .timeline .when { grid-column: 2; }
+  .cv-list li { grid-template-columns: 1fr; gap: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
