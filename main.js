@@ -1,11 +1,23 @@
-// 움직임: 스크롤할 때 떠오르기 · 숫자 올라가기 · 메뉴에 지금 구역 표시 · 메뉴 그림자
-// 「모션 줄이기」를 켠 사용자에게는 움직임 없이 그대로 보여 준다.
+// 움직임과 작은 기능
+//  1) 바깥 링크는 새 탭으로 (페이지를 잃지 않게)
+//  2) 스크롤하면 아래에서 떠오르기
+//  3) 숫자 올라가기
+//  4) 논문 인용 수 — OpenAlex 에서 열 때마다 받는다 (실패하면 조용히 숨김)
+//  5) 그림·사진 누르면 크게 보기 창
+//  6) 위 메뉴: 스크롤 그림자, 지금 구역 밑줄
+// 「모션 줄이기」를 켠 사용자에게는 움직임 없이 보여 준다.
 (function () {
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasIO = 'IntersectionObserver' in window;
 
-  // 1) 스크롤하면 아래에서 떠오르기 — 같은 묶음 안에서는 차례로
-  var targets = document.querySelectorAll('section h2, .intro, .news li, .theme, .pubs li, .timeline li, .stat');
-  if (calm || !('IntersectionObserver' in window)) {
+  // 1) 바깥 링크는 새 탭
+  document.querySelectorAll('a[href^="http"]').forEach(function (a) {
+    if (a.hostname !== location.hostname) { a.target = '_blank'; a.rel = 'noopener'; }
+  });
+
+  // 2) 스크롤하면 떠오르기 — 같은 묶음 안에서는 차례로
+  var targets = document.querySelectorAll('section h2, .intro, .note, .news li, .theme, .pubs > li, .talks > li, .timeline li, .stat');
+  if (calm || !hasIO) {
     targets.forEach(function (el) { el.classList.add('in'); });
   } else {
     targets.forEach(function (el) {
@@ -17,14 +29,15 @@
       entries.forEach(function (e) {
         if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
     targets.forEach(function (el) { io.observe(el); });
   }
 
-  // 2) 숫자 올라가기
-  var nums = document.querySelectorAll('[data-count]');
+  // 3) 숫자 올라가기
   function countUp(el) {
-    var end = +el.getAttribute('data-count'), t0 = null, dur = 900;
+    var end = +el.getAttribute('data-count');
+    if (calm) { el.textContent = end; return; }
+    var t0 = null, dur = 900;
     function step(t) {
       if (!t0) t0 = t;
       var p = Math.min((t - t0) / dur, 1);
@@ -33,22 +46,58 @@
     }
     requestAnimationFrame(step);
   }
-  if (!calm && 'IntersectionObserver' in window) {
+  if (hasIO) {
     var co = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.isIntersecting) { countUp(e.target); co.unobserve(e.target); }
       });
     }, { threshold: 0.6 });
-    nums.forEach(function (el) { el.textContent = '0'; co.observe(el); });
+    document.querySelectorAll('[data-count]').forEach(function (el) { co.observe(el); });
   }
 
-  // 3) 위 메뉴: 스크롤하면 그림자, 지금 보는 구역에 밑줄
+  // 4) 인용 수
+  var cites = document.querySelectorAll('.cites[data-doi]');
+  var total = 0, done = 0;
+  cites.forEach(function (el) {
+    var doi = el.getAttribute('data-doi');
+    fetch('https://api.openalex.org/works/doi:' + encodeURIComponent(doi) + '?select=cited_by_count')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        var n = j && j.cited_by_count;
+        if (n) { el.textContent = 'Cited by ' + n; total += n; }
+      })
+      .catch(function () {})
+      .then(function () {
+        done += 1;
+        if (done === cites.length && total > 0) {
+          var t = document.getElementById('total-cites');
+          if (t) { t.setAttribute('data-count', total); t.textContent = total; }
+        }
+      });
+  });
+
+  // 5) 크게 보기 창
+  var lb = document.getElementById('lightbox');
+  if (lb && lb.showModal) {
+    var img = lb.querySelector('img'), cap = lb.querySelector('.lb-cap');
+    document.querySelectorAll('[data-full]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        img.src = b.getAttribute('data-full');
+        img.alt = b.querySelector('img') ? b.querySelector('img').alt : '';
+        cap.innerHTML = b.getAttribute('data-caption') || '';
+        lb.showModal();
+      });
+    });
+    lb.querySelector('.lb-close').addEventListener('click', function () { lb.close(); });
+    lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });   // 바깥(어두운 곳) 누르면 닫힘
+  }
+
+  // 6) 위 메뉴
   var nav = document.querySelector('nav.top');
   var links = document.querySelectorAll('nav.top ul a');
   var sections = Array.prototype.map.call(links, function (a) { return document.querySelector(a.getAttribute('href')); });
   function onScroll() {
-    var y = window.scrollY;
-    nav.classList.toggle('scrolled', y > 8);
+    nav.classList.toggle('scrolled', window.scrollY > 8);
     var cur = -1;
     sections.forEach(function (s, i) { if (s && s.getBoundingClientRect().top < 120) cur = i; });
     links.forEach(function (a, i) { a.classList.toggle('active', i === cur); });
