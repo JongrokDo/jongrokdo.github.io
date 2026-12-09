@@ -63,7 +63,7 @@ GitHub Pages 설정: 저장소 Settings → Pages → 「Deploy from a branch」
 
 - **논문 추가:** `Research & Publications` 에서 맞는 주제(지금 둘: 생쥐 행동·신경회로, 사람 EEG)의 `<ol class="pubs">` 맨 위에 기존 `<li>` 하나를 복사해 넣고 바꾼다. 새 주제가 생기면 `<div class="topic">` 묶음을 하나 더 만든다.
   - 그림: 논문에서 가장 중요한 그림(보통 Figure 1 이나 그래픽 초록). 미리보기는 대표 부분을 3:2 안팎으로 잘라 가로 720~900px, 전체는 가로 1600px 이하 JPG. `data-caption` 에 그림 제목 한 줄과 `© 저자, 저널 연도, 라이선스` 를 쓴다. 라이선스가 재사용을 막으면(bioRxiv 「no reuse」 등) 그림 대신 글자 타일(`thumb tile`)을 둔다
-  - 제목·저자(본인은 `<b>Jongrok Do</b>`)·저널·연도·DOI, `.tldr` 에 쉬운 영어 한두 문장 요약, Paper·PDF·Scholar 링크, `.cites` 의 `data-doi`(인용 수 자동), 오픈 라이선스 논문이면 `<details class="abs">` 에 초록 원문
+  - 제목·저자(본인은 `<b>Jongrok Do</b>`)·저널·연도·DOI, `.tldr` 에 쉬운 영어 한두 문장 요약, Paper·PDF·Scholar 링크(Scholar 는 검색 결과가 아니라 종록 스칼라 프로필의 그 논문 상세 페이지 `citations?view_op=view_citation&…&citation_for_view=87flz6gAAAAJ:<논문 id>` — 프로필 논문 목록에서 그 논문을 눌러 주소를 복사한다. 프로필에 아직 없으면 버튼을 뺀다), `.cites` 의 `data-doi`(인용 수 자동), 오픈 라이선스 논문이면 `<details class="abs">` 에 초록 원문
   - 제1저자면 `<span class="first">First author</span>`, 프리프린트면 `<span class="kind">Preprint</span>`
   - 위 요약 숫자(`data-count`)와 소식(News) 한 줄도 같이 고친다 본인 이름은 `<b>Jongrok Do</b>`. 제1저자·공동 제1저자 표시는 종록이 원할 때 저자 이름 뒤 `*` 와 목록 아래 설명 한 줄로 한다. 프리프린트는 `bioRxiv` 링크로 같은 모양에 넣는다.
 - **사진 넣기:** 사진 파일을 `images/profile.jpg` 로 저장하면 끝이다. 다른 이름을 쓰면 `index.html` 의 `<img src>` 도 바꾼다. 사진은 종록이나 길록이 고른 것만 넣는다.
