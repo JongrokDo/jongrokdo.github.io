@@ -26,8 +26,7 @@
     <ul>
       <li class="hide-sm"><a href="#news">News</a></li>
       <li><a href="#research">Research</a></li>
-      <li><a href="#publications">Publications</a></li>
-      <li class="hide-sm"><a href="#talks">Talks</a></li>
+      <li><a href="#talks">Talks</a></li>
       <li><a href="#background">Background</a></li>
     </ul>
   </div>
@@ -98,49 +97,21 @@
   </div>
 </section>
 
-<!-- ===== 연구 ===== -->
+<!-- ===== 연구와 논문 =====  주제마다 설명 한 단락 + 그 주제 논문(최신이 위).
+     새 논문은 맞는 주제의 <ol class="pubs"> 맨 위에 <li> 하나를 복사해 넣는다. 그림은 images/pubs/ (미리보기 + -full 크게 보기) -->
 <section id="research">
   <div class="wrap">
-    <h2>Research</h2>
+    <h2>Research &amp; Publications</h2>
     <p class="intro">My work follows one question across two species: <em>what does it look like, in neural activity, to keep something in mind?</em> I started with time-resolved EEG in humans and moved to large populations of single neurons in behaving mice, carrying the same state-space view of neural dynamics from one scale to the other.</p>
-    <div class="themes">
-      <a class="theme" href="#publications">
-        <img src="images/pubs/isci2024.jpg" alt="" loading="lazy">
-        <div class="theme-body">
-          <span class="tag">Human · EEG</span>
-          <h3>Neural trajectories of decisions</h3>
-          <p>How perceptual averages and semantic category decisions unfold as trajectories in neural state space, decoded from EEG millisecond by millisecond.</p>
-          <span class="more">J Neurosci 2022 · iScience 2024</span>
-        </div>
-      </a>
-      <a class="theme" href="#publications">
-        <img src="images/pubs/scirep2023.jpg" alt="" loading="lazy">
-        <div class="theme-body">
-          <span class="tag">Mouse · Behavior</span>
-          <h3>Automated training for working memory</h3>
-          <p>A training rig that corrects licking bias on the fly, so mice learn a two-choice odor delayed match-to-sample task faster and more reliably.</p>
-          <span class="more">Scientific Reports 2023</span>
-        </div>
-      </a>
-      <a class="theme" href="#publications">
-        <img src="images/pubs/natcomm2023.jpg" alt="" loading="lazy">
-        <div class="theme-body">
-          <span class="tag">Mouse · Neural populations</span>
-          <h3>Memory in neural populations</h3>
-          <p>Neuropixels recordings during olfactory working memory, and collaborative work on social memory, ultrasound plasticity and synaptic engrams.</p>
-          <span class="more">Nat Commun 2023 · Sci Adv 2024 · bioRxiv 2026</span>
-        </div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 논문 =====  새 논문은 맨 위에 <li> 하나를 복사해 넣는다. 그림은 images/pubs/ (미리보기 + -full 크게 보기) -->
-<section id="publications">
-  <div class="wrap">
-    <h2>Publications</h2>
     <p class="note">Click a figure to enlarge it. Full list on <a href="https://scholar.google.com/citations?user=87flz6gAAAAJ">Google Scholar</a>.</p>
-    <ol class="pubs">
+
+    <div class="topic">
+      <div class="topic-head">
+        <span class="tag">Mouse · Behavior &amp; neural circuits</span>
+        <h3>Memory in behaving mice</h3>
+        <p>How mice hold and compare information across a delay. I built automated training that removes side bias so mice learn a two-choice odor working-memory task faster, recorded neural populations with Neuropixels during that task, and contributed to work on social memory in the hippocampus, ultrasound-induced plasticity and synaptic engrams.</p>
+      </div>
+      <ol class="pubs">
       <li>
         <div class="thumb tile"><span>bioRxiv</span><small>Preprint</small></div>
         <div class="body">
@@ -153,20 +124,6 @@
             <a href="https://doi.org/10.64898/2026.07.30.740767">Paper</a><a href="https://www.biorxiv.org/content/biorxiv/early/2026/07/30/2026.07.30.740767.full.pdf">PDF</a><a href="https://scholar.google.com/scholar?q=%22Synaptic%20engram%20underlies%20memory%22">Scholar</a><span class="cites" data-doi="10.64898/2026.07.30.740767"></span>
           </div>
           
-        </div>
-      </li>
-      <li>
-        <button class="thumb" type="button" data-full="images/pubs/isci2024-full.jpg" data-caption="Graphical abstract. Delta-band EEG trajectories split by semantic category and decision; proximity to the decision template predicts reaction time. © The authors, &lt;i&gt;iScience&lt;/i&gt; 2024, CC BY-NC-ND 4.0." aria-label="Enlarge figure"><img src="images/pubs/isci2024.jpg" alt="Figure from: Choice-dependent delta-band neural trajectory during semantic category decision making in the human brain" loading="lazy"><span class="zoom">Figure</span></button>
-        <div class="body">
-          <div class="meta"><span class="yr">2024</span><span class="first">First author</span></div>
-          <a class="t" href="https://doi.org/10.1016/j.isci.2024.110173">Choice-dependent delta-band neural trajectory during semantic category decision making in the human brain</a>
-          <div class="au"><b>Jongrok Do</b>, Oliver James, Yee-Joon Kim</div>
-          <div class="j"><i>iScience</i> 27:110173, 2024</div>
-          <p class="tldr">Whole-brain delta-band EEG follows distinct state-space trajectories for each semantic category and decision, and how close a trajectory gets to the decision region predicts reaction time on each trial.</p>
-          <div class="btns">
-            <a href="https://doi.org/10.1016/j.isci.2024.110173">Paper</a><a href="https://europepmc.org/articles/PMC11260863?pdf=render">PDF</a><a href="https://scholar.google.com/scholar?q=%22Choice-dependent%20delta-band%20neural%20trajectory%20during%20semantic%20category%20decision%20making%20in%20the%20human%20brain%22">Scholar</a><span class="cites" data-doi="10.1016/j.isci.2024.110173"></span>
-          </div>
-          <details class="abs"><summary>Abstract</summary><p>Recent human brain imaging studies have identified widely distributed cortical areas that represent information about the meaning of language. Yet, the dynamic nature of widespread neural activity as a correlate of the semantic information processing remains poorly explored. Our state space analysis of electroencephalograms (EEGs) recorded during semantic match-to-category task show that depending on the semantic category and decision path chosen by participants, whole-brain delta-band dynamics follow distinct trajectories that are correlated with participants&#x27; response time on a trial-by-trial basis. Especially, the proximity of the neural trajectory to category decision-specific region in the state space was predictive of participants&#x27; decision-making reaction times. We also found that posterolateral regions primarily encoded word categories while postero-central regions encoded category decisions. Our results demonstrate the role of neural dynamics embedded in the evolving multivariate delta-band activity patterns in processing the semantic relatedness of words and the semantic category-based decision-making.</p></details>
         </div>
       </li>
       <li>
@@ -211,6 +168,30 @@
           <details class="abs"><summary>Abstract</summary><p>Recognizing an individual and retrieving and updating the value information assigned to the individual are fundamental abilities for establishing social relationships. To understand the neural mechanisms underlying the association between social identity and reward value, we developed Go-NoGo social discrimination paradigms that required male subject mice to distinguish between familiar mice based on their individually unique characteristics and associate them with reward availability. We found that mice could discriminate individual conspecifics through a brief nose-to-nose investigation, and this ability depended on the dorsal hippocampus. Two-photon calcium imaging revealed that dorsal CA1 hippocampal neurons represented reward expectation during social, but not non-social tasks, and these activities were maintained over days regardless of the identity of the associated mouse. Furthermore, a dynamically changing subset of hippocampal CA1 neurons discriminated between individual mice with high accuracy. Our findings suggest that the neuronal activities in CA1 provide possible neural substrates for associative social memory.</p></details>
         </div>
       </li>
+      </ol>
+    </div>
+
+    <div class="topic">
+      <div class="topic-head">
+        <span class="tag">Human · EEG</span>
+        <h3>Neural trajectories of decisions</h3>
+        <p>How perceptual averages and semantic category decisions unfold as trajectories in neural state space, decoded from human EEG millisecond by millisecond.</p>
+      </div>
+      <ol class="pubs">
+      <li>
+        <button class="thumb" type="button" data-full="images/pubs/isci2024-full.jpg" data-caption="Graphical abstract. Delta-band EEG trajectories split by semantic category and decision; proximity to the decision template predicts reaction time. © The authors, &lt;i&gt;iScience&lt;/i&gt; 2024, CC BY-NC-ND 4.0." aria-label="Enlarge figure"><img src="images/pubs/isci2024.jpg" alt="Figure from: Choice-dependent delta-band neural trajectory during semantic category decision making in the human brain" loading="lazy"><span class="zoom">Figure</span></button>
+        <div class="body">
+          <div class="meta"><span class="yr">2024</span><span class="first">First author</span></div>
+          <a class="t" href="https://doi.org/10.1016/j.isci.2024.110173">Choice-dependent delta-band neural trajectory during semantic category decision making in the human brain</a>
+          <div class="au"><b>Jongrok Do</b>, Oliver James, Yee-Joon Kim</div>
+          <div class="j"><i>iScience</i> 27:110173, 2024</div>
+          <p class="tldr">Whole-brain delta-band EEG follows distinct state-space trajectories for each semantic category and decision, and how close a trajectory gets to the decision region predicts reaction time on each trial.</p>
+          <div class="btns">
+            <a href="https://doi.org/10.1016/j.isci.2024.110173">Paper</a><a href="https://europepmc.org/articles/PMC11260863?pdf=render">PDF</a><a href="https://scholar.google.com/scholar?q=%22Choice-dependent%20delta-band%20neural%20trajectory%20during%20semantic%20category%20decision%20making%20in%20the%20human%20brain%22">Scholar</a><span class="cites" data-doi="10.1016/j.isci.2024.110173"></span>
+          </div>
+          <details class="abs"><summary>Abstract</summary><p>Recent human brain imaging studies have identified widely distributed cortical areas that represent information about the meaning of language. Yet, the dynamic nature of widespread neural activity as a correlate of the semantic information processing remains poorly explored. Our state space analysis of electroencephalograms (EEGs) recorded during semantic match-to-category task show that depending on the semantic category and decision path chosen by participants, whole-brain delta-band dynamics follow distinct trajectories that are correlated with participants&#x27; response time on a trial-by-trial basis. Especially, the proximity of the neural trajectory to category decision-specific region in the state space was predictive of participants&#x27; decision-making reaction times. We also found that posterolateral regions primarily encoded word categories while postero-central regions encoded category decisions. Our results demonstrate the role of neural dynamics embedded in the evolving multivariate delta-band activity patterns in processing the semantic relatedness of words and the semantic category-based decision-making.</p></details>
+        </div>
+      </li>
       <li>
         <button class="thumb" type="button" data-full="images/pubs/jneuro2022-full.jpg" data-caption="Figure 1. Ten Gabor patches are shown one after another and observers report their average orientation; perceptual mean error grows with sequence variance. © 2022 the authors, &lt;i&gt;Journal of Neuroscience&lt;/i&gt;." aria-label="Enlarge figure"><img src="images/pubs/jneuro2022.jpg" alt="Figure from: The representational dynamics of sequential perceptual averaging" loading="lazy"><span class="zoom">Figure</span></button>
         <div class="body">
@@ -225,7 +206,8 @@
           <details class="abs"><summary>Abstract</summary><p>It is clear that humans can extract statistical information from streams of visual input, yet how our brain processes sequential images into the abstract representation of the mean feature value remains poorly explored. Using multivariate pattern analyses of electroencephalography recorded while human observers viewed 10 sequentially presented Gabors of different orientations to estimate their mean orientation at the end, we investigated sequential averaging mechanism by tracking the quality of individual and mean orientation as a function of sequential position. Critically, we varied the sequential variance of Gabor orientations to understand the neural basis of perceptual mean errors occurring during a sequential averaging task. We found that the mean-orientation representation emerged at specific delays from each sequential stimulus onset and became increasingly accurate as additional Gabors were viewed. Especially in frontocentral electrodes, the neural representation of mean orientation improved more rapidly and to a greater degree in less volatile environments, whereas individual orientation information was encoded precisely regardless of environmental volatility. The computational analysis of behavioral data also showed that perceptual mean errors arise from the cumulative construction of the mean orientation rather than the low-level encoding of individual stimulus orientation. Thus, our findings provide neural mechanisms to differentially accumulate increasingly abstract features from a concrete piece of information across the cortical hierarchy depending on environmental volatility.</p><p>Significance statement:  The visual system extracts behaviorally relevant summary statistical representation by exploiting statistical regularity of the visual stream over time. However, how the neural representation of the abstract mean feature value develops in a temporally changing environment remains poorly identified. Here, we directly recover the mean orientation information of sequentially delivered Gabor stimuli with different orientations as a function of their positions in time. The mean orientation representation, which is regularly updated, becomes increasingly accurate with increasing sequential position especially in the frontocentral region. Further, perceptual mean errors arise from the cumulative process rather than the low-level stimulus encoding. Overall, our study reveals a role of higher cortical areas in integrating stimulus-specific information into increasingly abstract task-oriented information.</p></details>
         </div>
       </li>
-    </ol>
+      </ol>
+    </div>
   </div>
 </section>
 

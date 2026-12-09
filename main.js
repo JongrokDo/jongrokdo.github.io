@@ -4,7 +4,8 @@
 //  3) 숫자 올라가기
 //  4) 논문 인용 수 — OpenAlex 에서 열 때마다 받는다 (실패하면 조용히 숨김)
 //  5) 그림·사진 누르면 크게 보기 창
-//  6) 위 메뉴: 스크롤 그림자, 지금 구역 밑줄
+//  6) 초록 펼치기·접기를 부드럽게
+//  7) 위 메뉴: 스크롤 그림자, 지금 구역 밑줄
 // 「모션 줄이기」를 켠 사용자에게는 움직임 없이 보여 준다.
 (function () {
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -16,7 +17,7 @@
   });
 
   // 2) 스크롤하면 떠오르기 — 같은 묶음 안에서는 차례로
-  var targets = document.querySelectorAll('section h2, .intro, .note, .news li, .theme, .pubs > li, .talks > li, .timeline li, .stat');
+  var targets = document.querySelectorAll('section h2, .intro, .note, .news li, .topic-head, .pubs > li, .talks > li, .timeline li, .stat');
   if (calm || !hasIO) {
     targets.forEach(function (el) { el.classList.add('in'); });
   } else {
@@ -92,7 +93,35 @@
     lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });   // 바깥(어두운 곳) 누르면 닫힘
   }
 
-  // 6) 위 메뉴
+  // 6) 초록(Abstract) 펼치기·접기를 부드럽게 — 높이를 0.3초 동안 바꾼다
+  document.querySelectorAll('details.abs').forEach(function (d) {
+    var summary = d.querySelector('summary');
+    var body = document.createElement('div');
+    body.className = 'abs-body';
+    Array.prototype.slice.call(d.children).forEach(function (c) { if (c !== summary) body.appendChild(c); });
+    d.appendChild(body);
+    if (calm || !body.animate) return;
+    var anim = null;
+    summary.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (anim) anim.cancel();
+      var opening = !d.open;
+      if (opening) d.open = true;
+      var h = body.scrollHeight;
+      body.style.overflow = 'hidden';
+      anim = body.animate(
+        opening ? [{ height: '0px', opacity: 0 }, { height: h + 'px', opacity: 1 }]
+                : [{ height: h + 'px', opacity: 1 }, { height: '0px', opacity: 0 }],
+        { duration: 300, easing: 'cubic-bezier(.2,.7,.2,1)' });
+      anim.onfinish = function () {
+        if (!opening) d.open = false;
+        body.style.overflow = '';
+        anim = null;
+      };
+    });
+  });
+
+  // 7) 위 메뉴
   var nav = document.querySelector('nav.top');
   var links = document.querySelectorAll('nav.top ul a');
   var sections = Array.prototype.map.call(links, function (a) { return document.querySelector(a.getAttribute('href')); });
