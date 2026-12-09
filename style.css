@@ -54,7 +54,7 @@ nav.top ul a.active::after { transform: scaleX(1); }
 .links svg { width: 16px; height: 16px; }
 
 /* 사진: 원본 비율(세로) 그대로, 자르지 않는다 */
-.photo-btn { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 18px; }
+.photo-btn { display: block; border-radius: 18px; }
 .photo-btn img { display: block; width: 230px; aspect-ratio: 256 / 334; object-fit: cover; border-radius: 18px;
   border: 5px solid var(--card); box-shadow: 0 0 0 1px var(--line), 0 18px 40px -20px rgba(31, 111, 107, .5); }
 
