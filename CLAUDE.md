@@ -30,7 +30,7 @@
 |---|---|
 | `index.html` | Home — 소개·사진, 요약 숫자, 소식(News). 인용 합계는 `#total-cites` 의 `data-dois`(논문 DOI 를 빈칸으로 이은 것)로 받는다 — 논문을 더하면 여기에도 DOI 를 더한다 |
 | `publications.html` | Publications — 그림 없이 한 줄씩 간단한 번호 목록(종록 2026-12-10). 최신이 위, 번호는 오래된 것이 [1]. `[n] 저자(성 + 이름 첫 글자, 본인 <b>Do J</b>). "제목"(DOI 링크) 저널 이름 전체(약자 말고, 굵게) 권 (호), 쪽 (연도)`. 학회 초록은 두지 않는다(종록 2026-12-10, 발표는 CV 에만). 논문마다 `<li id="<이름>">` |
-| `cv.html` | CV — Positions·Education·Service(카투사 2010–2012, 종록 2026-12-10)·Talks·Posters(종록 CV 2025-01 판을 웹 양식으로 옮긴 것) |
+| `cv.html` | CV — Positions·Education·Service(카투사 2010–2012, 종록 2026-12-10)·Invited Talks(외부 초청 강연)·Talks(구두)·Posters(종록 CV 2025-01 판을 웹 양식으로 옮긴 것) |
 | `style.css` | 모양 — 색·글꼴·간격. 색은 맨 위 `:root` 변수에서 바꾼다(밝은 화면·어두운 화면 둘 다) |
 | `main.js` | 작은 기능 — 바깥 링크 새 탭, 스크롤하면 떠오르기, 숫자 올라가기, 논문 인용 수(OpenAlex 에서 열 때마다 받음), 위 메뉴 아래 선. 대상은 CSS 선택자로 자동으로 잡으니 글을 더해도 손댈 필요 없다 |
 | `favicon.svg` | 브라우저 탭 아이콘 |
@@ -39,6 +39,7 @@
 | `robots.txt`·`sitemap.xml` | 구글 등 검색엔진 안내(2026-12-10, 종록 「구글에 이름을 쳐도 안 나온다」). 페이지를 더하거나 빼면 `sitemap.xml` 의 `<url>` 도 같이 고친다. 세 페이지 `<head>` 에 `rel="canonical"`, `index.html` 에 사람 정보(JSON-LD `Person`: 이름·소속·Scholar·ORCID)가 있다 — 소속이 바뀌면 여기도 고친다. 구글 서치 콘솔 등록은 종록 구글 계정으로 한다(2026-12-10 등록, 소유권 확인용 `google-site-verification` 메타 태그가 `index.html` 에 있다 — 지우면 확인이 풀린다) |
 | `.nojekyll` | GitHub Pages 가 Jekyll 변환 없이 파일을 그대로 내보내게 한다. 지우지 않는다 |
 | `README.md` | 저장소 첫 화면 설명(영어 한 줄) |
+| `tools/make_pdfs.py` | CV·연구실적목록 PDF 를 만드는 작은 스크립트(사이트에는 쓰이지 않는다) |
 
 세 페이지 모두 `<head>`·위 메뉴·맨 아래·그림 창이 같은 내용으로 들어 있다(빌드 도구가 없어서). 메뉴나 맨 아래를 고치면 **세 파일을 다 같이** 고친다. 지금 페이지 메뉴에는 `class="active" aria-current="page"` 를 붙인다. `style.css?v=N`·`main.js?v=N` 숫자는 CSS·JS 를 고칠 때마다 세 파일에서 같이 올린다(예전 파일이 브라우저에 남지 않게).
 
@@ -73,8 +74,9 @@ GitHub Pages 설정: 저장소 Settings → Pages → 「Deploy from a branch」
   - 제1저자면 `<span class="first">First author</span>`, 프리프린트면 `<span class="kind">Preprint</span>`
   - 위 요약 숫자(`data-count`)와 소식(News) 한 줄도 같이 고친다 본인 이름은 `<b>Jongrok Do</b>`. 제1저자·공동 제1저자 표시는 종록이 원할 때 저자 이름 뒤 `*` 와 목록 아래 설명 한 줄로 한다. 프리프린트는 `bioRxiv` 링크로 같은 모양에 넣는다.
 - **사진 넣기:** 사진 파일을 `images/profile.jpg` 로 저장하고 `index.html` 의 `<img src="images/profile.jpg?v=N">` 숫자와, 세 페이지 `og:image`(카톡·슬랙 링크 미리보기 사진) 주소의 `?v=N` 숫자를 같이 올린다. 카톡은 미리보기를 오래 기억하므로 바꾼 뒤 카카오 공유 디버거(https://developers.kakao.com/tool/debugger/sharing)에서 주소를 넣고 「캐시 초기화」를 누른다(카카오 계정 로그인 필요, 종록이 한다). 사진은 종록이나 길록이 고른 것만 넣는다.
-- **학회 발표 추가:** `cv.html` 의 Talks(구두)·Posters 목록 맨 위에 `<li>` 한 줄. 발표 자료(슬라이드·포스터 PDF)가 생기면 `files/` 에 두고 제목을 그 파일로 링크한다(공개해도 되는 것만).
+- **학회 발표 추가:** `cv.html` 의 Invited Talks(다른 기관 초청 강연)·Talks(구두)·Posters 목록에서 날짜 순서 자리(보통 맨 위)에 `<li>` 한 줄. 같은 내용을 CV·연구실적목록 PDF 에도 반영한다(아래 「PDF」). 박사후연구원 시절 발표 자료 원본은 종록 Dropbox `1_IBS_박사후연구원/4_학회/` 폴더(행사마다 하위 폴더)에 있다. IBS 본원 행사(센터 워크숍·Life Science Institute 심포지엄)는 장소를 「IBS Headquarters, Daejeon」 으로 쓴다. 발표 자료(슬라이드·포스터 PDF)가 생기면 `files/` 에 두고 제목을 그 파일로 링크한다(공개해도 되는 것만).
 - **CV:** `cv.html` 에 웹 양식으로 옮겨 두었다. 논문은 CV 에 다시 쓰지 않는다(Publications 와 겹침). 종록의 CV PDF 에는 전화번호·주소가 있어 그대로 올리지 않는다 — PDF 를 올리려면 그것들을 뺀 판을 종록에게 받는다.
+- **PDF(CV·연구실적목록):** `python3 tools/make_pdfs.py` 를 돌리면 `cv.html`·`publications.html` 내용 그대로 `~/Downloads/CV_도종록.pdf`·`~/Downloads/연구실적목록_도종록.pdf` 가 새로 만들어진다(맥 Chrome 으로 인쇄, 종록 2026-12-10). CV·논문을 고치면 이것도 다시 돌려 준다. PDF 맨 위에는 이름·소속·메일만(홈페이지·ORCID·Scholar 주소는 넣지 않는다). PDF 는 저장소에 올리지 않는다.
 - **소식(News):** `index.html` 의 `<ul class="news">` 맨 위에 `<li>` 하나(날짜 + 한 줄). 6개 넘으면 오래된 것부터 지운다.
 - **깃허브 링크:** 지금은 공개 코드가 없어 위 링크 줄에 깃허브를 넣지 않았다(빈 저장소로 가면 손해). 분석 코드를 공개하면 Google Scholar·ORCID 옆에 더한다.
 - **연락처:** 메일은 긁어 가는 스팸 봇을 피하려고 `X@ibs.re.kr (X = jongrokdo)` 처럼(종록 2026-12-10, 예전 gmail 에서 바꿈) 적고 `mailto:` 링크를 걸지 않는다(종록 2026-12-10). `index.html` 위 링크 줄과 세 페이지 맨 아래에 있다. 버클리 메일이 생기면 같은 꼴(`X@berkeley.edu (X = …)`)로 모두 바꾼다.
