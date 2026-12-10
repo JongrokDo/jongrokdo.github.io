@@ -67,6 +67,13 @@ h2 { font-family: var(--serif); font-weight: 600; font-size: 28px; margin: 0 0 2
 .news li { display: grid; grid-template-columns: 96px 1fr; gap: 16px; padding: 8px 0; }
 .news .d { font-size: 14px; color: var(--faint); padding-top: 1px; font-variant-numeric: tabular-nums; }
 
+/* 사진 — 두 장 나란히, 3:2, 장식 없이 */
+.photos { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.photos figure { margin: 0; }
+.photos img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 4px; }
+.photos figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); line-height: 1.5; }
+.photos figcaption .d { display: block; font-size: 13px; color: var(--faint); font-variant-numeric: tabular-nums; }
+
 /* 작은 제목(논문·CV 안) */
 .plist-h, .cv-block h3 { font-family: var(--serif); font-size: 20px; font-weight: 600; color: var(--ink); margin: 34px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
 
@@ -123,6 +130,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   .stats .wrap { grid-template-columns: repeat(2, 1fr); }
   .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
   .news li { grid-template-columns: 1fr; gap: 0; }
+  .photos { grid-template-columns: 1fr; gap: 28px; }
   .timeline li, .cv-list li { grid-template-columns: 1fr; gap: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
