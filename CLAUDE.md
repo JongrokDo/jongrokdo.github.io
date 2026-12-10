@@ -95,7 +95,7 @@ GitHub Pages 설정: 저장소 Settings → Pages → 「Deploy from a branch」
 
 ## 종록 확인 필요(2026-12-10 기준)
 
-- 버클리(조영주 랩) 합류 이야기는 아직 정해지지 않아 사이트 어디에도 쓰지 않는다(종록 2026-12-10). 정해지면 종록이 알려 준다. 센터 이름은 IBS Center for Memory and Glioscience(예전 Center for Cognition and Sociality, 소개에 한 번만 예전 이름 병기)
+- 버클리(조영주 랩) 합류 이야기는 아직 정해지지 않아 사이트 어디에도 쓰지 않는다(종록 2026-12-10). 정해지면 종록이 알려 준다. 센터 이름은 IBS Center for Memory and Glioscience(예전 Center for Cognition and Sociality, 소개에 한 번만 예전 이름 병기. CV 의 Yee-Joon Kim 시기 2016–2019 는 그때 이름 Center for Cognition and Sociality 로 쓴다, 종록 2026-12-10)
 - 공개해도 되는 발표 슬라이드·포스터
 - 새 모양을 넣으면 PC 폭·폰 폭 둘 다 본다.
 
