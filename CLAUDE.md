@@ -88,6 +88,7 @@ GitHub Pages 설정: 저장소 Settings → Pages → 「Deploy from a branch」
 - 글꼴은 제목 `Source Serif 4`, 본문 `Inter`(구글 폰트). 본문 폭은 880px 까지. 760px 아래에서는 한 줄로 쌓인다.
 - 소개의 중심은 **Neuropixels**(종록이 전문가이고 가장 내세우는 것, 종록 2026-12-10). 사람 EEG 는 지나온 이력으로 뒤에 짧게만 쓴다.
 - 종록이 만든 훈련 장치는 「automated behavior」 라고 쓰지 않는다. 사람 손 없이 굴러가는 것(자동화)이 핵심이고, 생쥐가 홈케이지에서 스스로 head-fix 하고 원하는 만큼 훈련한다: 이름은 종록이 정한 「automated home-cage training system」 으로 쓴다(종록 2026-12-10).
+- 소개 첫 문장(lede)·검색/링크 미리보기 설명은 연구 목적을 일반적으로 쓴다: 「to understand the neural basis of memory and decision making」. 「neural trajectory 를 본다」 를 목적처럼 쓰지 않는다(종록 2026-12-10 「trajectory 를 보는 게 내 연구의 목적은 아니다」). 논문·발표 제목 속 trajectory 는 그대로.
 - 소개의 이력 순서(종록 2026-12-10): 지금 IBS 포닥(Doyun Lee) ← KAIST 박사(지도교수 Min Whan Jung, 「in vivo Neuropixels recordings 로 systems neuroscience」 정도로만 쓴다. 그 기간 Doyun Lee 와의 연구는 소개에 쓰지 않는다 — 종록 「쓸데없이 디테일」) ← 그 전 IBS 에서 Yee-Joon Kim 과 사람 EEG(2016–2019, KAIST 입학 전, 소개에 「at IBS」 표기). Yee-Joon Kim 을 KAIST 와 한 문장에 묶지 않는다(같이 한 것처럼 읽힘).
 - 생쥐·사람, Neuropixels·EEG 를 나란히 쓸 때는 언제나 생쥐(mouse)·Neuropixels 를 먼저 쓴다(종록 2026-12-10).
 - 연도·날짜는 왼쪽 회색 칸, 내용은 오른쪽(소식·CV 모두 같은 꼴).
