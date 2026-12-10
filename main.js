@@ -3,7 +3,7 @@
 //  2) 스크롤하면 아래에서 떠오르기
 //  3) 숫자 올라가기
 //  4) 논문 인용 수 — OpenAlex 에서 열 때마다 받는다 (실패하면 조용히 숨김)
-//  5) 그림·사진 누르면 크게 보기 창
+//  5) 사진 누르면 크게 보기 창(같은 페이지 안, 새 탭 아님)
 //  6) 초록 펼치기·접기를 부드럽게
 //  7) 위 메뉴: 스크롤 그림자
 // 「모션 줄이기」를 켠 사용자에게는 움직임 없이 보여 준다.
@@ -94,12 +94,15 @@
   if (lb && lb.showModal) {
     var img = lb.querySelector('img'), cap = lb.querySelector('.lb-cap');
     document.querySelectorAll('[data-full]').forEach(function (b) {
-      b.addEventListener('click', function () {
+      function open(e) {
+        if (e) e.preventDefault();   // 링크(<a>)여도 새 탭 대신 이 창으로
         img.src = b.getAttribute('data-full');
         img.alt = b.querySelector('img') ? b.querySelector('img').alt : '';
         cap.innerHTML = b.getAttribute('data-caption') || '';
         lb.showModal();
-      });
+      }
+      b.addEventListener('click', open);
+      b.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') open(e); });
     });
     lb.querySelector('.lb-close').addEventListener('click', function () { lb.close(); });
     lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });   // 바깥(어두운 곳) 누르면 닫힘

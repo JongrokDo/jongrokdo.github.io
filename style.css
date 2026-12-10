@@ -71,6 +71,16 @@ h2 { font-family: var(--serif); font-weight: 600; font-size: 28px; margin: 0 0 2
 .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .photos figure { margin: 0; }
 .photos a { display: block; cursor: zoom-in; }
+.photo-btn { cursor: zoom-in; }
+
+/* ===== 크게 보기 창 ===== */
+#lightbox { border: 0; padding: 0; background: transparent; max-width: 94vw; max-height: 94vh; overflow: visible; }
+#lightbox::backdrop { background: rgba(0, 0, 0, .82); }
+#lightbox[open] { animation: lbIn .2s ease-out; }
+@keyframes lbIn { from { opacity: 0; } to { opacity: 1; } }
+#lightbox img { display: block; max-width: 94vw; max-height: 84vh; width: auto; height: auto; border-radius: 4px; }
+#lightbox .lb-cap { margin: 10px 0 0; color: #e6e6e6; font-size: 14px; text-align: center; }
+#lightbox .lb-close { position: absolute; top: -40px; right: 0; width: 36px; height: 36px; border: 0; background: none; color: #fff; font-size: 30px; line-height: 1; cursor: pointer; }
 .photos img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 4px; }
 .photos figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); line-height: 1.5; }
 .photos figcaption .d { display: block; font-size: 13px; color: var(--faint); font-variant-numeric: tabular-nums; }

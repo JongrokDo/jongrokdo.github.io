@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="style.css?v=15">
   <script>document.documentElement.classList.replace("no-js","js")</script>
 </head>
 <body>
@@ -54,7 +54,7 @@
     </div>
     <div class="bio-photo">
       <!-- 사진은 images/profile.jpg -->
-      <div class="photo-btn"><img src="images/profile.jpg?v=8" alt="Jongrok Do"></div>
+      <div class="photo-btn" data-full="images/profile.jpg?v=8" data-caption="Jongrok Do" role="button" tabindex="0" title="View larger"><img src="images/profile.jpg?v=8" alt="Jongrok Do"></div>
     </div>
   </div>
 </header>
@@ -85,17 +85,17 @@
   </div>
 </section>
 
-<!-- ===== 사진 =====  학회 발표 사진. 보이는 사진은 images/photos/ (1200×800, 3:2), 누르면 새 탭에 원본 images/photos/full/. 최신이 앞 -->
+<!-- ===== 사진 =====  학회 발표 사진. 보이는 사진은 images/photos/ (1200×800, 3:2), 누르면 크게 보기 창에 원본 images/photos/full/ (a 의 href·data-full 둘 다 같은 파일, data-caption 은 그림 설명과 같게). 최신이 앞 -->
 <section id="photos">
   <div class="wrap">
     <h2>Photos</h2>
     <div class="photos">
       <figure>
-        <a href="images/photos/full/ksbns2026.jpg" target="_blank" rel="noopener" title="Open full photo"><img src="images/photos/ksbns2026.jpg" alt="Jongrok Do giving a talk at K-Brain 2026, the KSBNS annual meeting" loading="lazy"></a>
+        <a href="images/photos/full/ksbns2026.jpg" data-full="images/photos/full/ksbns2026.jpg" data-caption="Talk at K-Brain 2026 (KSBNS annual meeting), Daejeon · Sep 2026" title="View larger"><img src="images/photos/ksbns2026.jpg" alt="Jongrok Do giving a talk at K-Brain 2026, the KSBNS annual meeting" loading="lazy"></a>
         <figcaption><span class="d">Sep 2026</span>Talk at K-Brain 2026 (KSBNS annual meeting), Daejeon</figcaption>
       </figure>
       <figure>
-        <a href="images/photos/full/ksbns2024.jpg" target="_blank" rel="noopener" title="Open full photo"><img src="images/photos/ksbns2024.jpg?v=5" alt="Jongrok Do presenting on chronic Neuropixels implants at KSBNS 2024" loading="lazy"></a>
+        <a href="images/photos/full/ksbns2024.jpg" data-full="images/photos/full/ksbns2024.jpg" data-caption="Talk at KSBNS 2024, Gyeongju · Oct 2024" title="View larger"><img src="images/photos/ksbns2024.jpg?v=5" alt="Jongrok Do presenting on chronic Neuropixels implants at KSBNS 2024" loading="lazy"></a>
         <figcaption><span class="d">Oct 2024</span>Talk at KSBNS 2024, Gyeongju</figcaption>
       </figure>
     </div>
@@ -112,6 +112,13 @@
 </footer>
 
 
-<script src="main.js?v=5"></script>
+<!-- 크게 보기 창 — 사진을 누르면 뜬다(바깥·✕·Esc 로 닫힘) -->
+<dialog id="lightbox" aria-label="Photo">
+  <button class="lb-close" aria-label="Close">&times;</button>
+  <img alt="">
+  <p class="lb-cap"></p>
+</dialog>
+
+<script src="main.js?v=6"></script>
 </body>
 </html>
