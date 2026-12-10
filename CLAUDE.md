@@ -11,7 +11,7 @@
 | 도종록(주인) | `JongrokDo` | VS Code + Claude Code | 글 내용·논문·사진, 직접 고치고 올린다 |
 | 도길록(형) | `gilrokdo`(협업자) | 맥, 도대니랩 폴더의 `customers/jongrokdo/` | 디자인·구조·도메인 연결, 종록이 막힌 것 |
 
-- **누가 하든 시작 전에 `git pull`.** 다른 사람이 먼저 올린 것이 있을 수 있다.
+- **누가 하든 시작 전에 `git pull --rebase`.** 다른 사람이 먼저 올린 것이 있을 수 있다.
 - 커밋은 각자 자기 이름으로 찍힌다(아래 「처음 한 번」).
 - 큰 모양 변경(구조·색·글꼴)을 하면 커밋 메시지에 한 줄로 까닭을 남긴다. 다른 사람이 나중에 읽는다.
 
@@ -53,7 +53,7 @@
 
 ## 고치고 올리는 순서
 
-1. **먼저 최신을 받는다:** `git pull`
+1. **먼저 최신을 받는다:** `git pull --rebase`
 2. 고친다(`*.html`·`style.css`).
 3. **확인:** `python3 -m http.server 8000` 을 띄우고 http://localhost:8000 을 연다(윈도우는 `python` 일 수 있다). 브라우저 창을 좁혀 폰 폭(약 360px)에서도 본다.
 4. **올린다:** `git add <바꾼 파일들>` → `git commit -m "무엇을 바꿨는지 한 줄"` → `git push`
@@ -100,7 +100,8 @@ GitHub Pages 설정: 저장소 Settings → Pages → 「Deploy from a branch」
 
 ## 문제가 생기면
 
-- `git push` 가 거절됨(`rejected`, `fetch first`): 다른 사람이 먼저 올린 것이 있다. `git pull` 뒤 다시 `git push`.
+- `git push` 가 거절됨(`rejected`, `fetch first`): 다른 사람이 먼저 올린 것이 있다. `git pull --rebase` 뒤 다시 `git push`.
 - `git pull` 에 충돌(`CONFLICT`): 클로드가 두 쪽을 읽고 합친다. 무엇을 남겼는지 한 줄로 알린다.
+- `git pull` 이 「divergent branches」(기록이 갈라졌다)로 멈춤: **합치기(merge)로 풀지 않는다.** `git pull --rebase` 로 받는다. 같은 내용의 커밋은 git 이 알아서 뺀다. 2026-12-10 길록이 커밋 작성자 메일 하나를 고치려고 원격 기록을 다시 써서, 그 전에 받은 사본은 한 번 이렇게 멈춘다. merge 로 풀면 지운 옛 커밋이 다시 올라간다
 - 사이트가 404 또는 옛 화면: Actions 화면에서 배포가 끝났는지 본다. 빨간 X 면 그 로그를 읽고 고친다.
 - 자기 도메인(예: `jongrokdo.com`)을 붙이려면 길록에게 말한다. 도메인 구입 뒤 저장소에 `CNAME` 파일과 DNS 설정이 필요하다.
