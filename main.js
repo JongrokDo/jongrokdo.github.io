@@ -5,7 +5,7 @@
 //  4) 논문 인용 수 — OpenAlex 에서 열 때마다 받는다 (실패하면 조용히 숨김)
 //  5) 그림·사진 누르면 크게 보기 창
 //  6) 초록 펼치기·접기를 부드럽게
-//  7) 위 메뉴: 스크롤 그림자, 지금 구역 밑줄
+//  7) 위 메뉴: 스크롤 그림자
 // 「모션 줄이기」를 켠 사용자에게는 움직임 없이 보여 준다.
 (function () {
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -17,7 +17,7 @@
   });
 
   // 2) 스크롤하면 떠오르기 — 같은 묶음 안에서는 차례로
-  var targets = document.querySelectorAll('section h2, .intro, .note, .news li, .topic-head, .pubs > li, .conf, .timeline li, .cv-block h3, .cv-list li, .chips, .cv-note, .cv-text, .stat');
+  var targets = document.querySelectorAll('section h2, .intro, .note, .news li, .topic-head, .pubs > li, .conf, .timeline li, .rtopic, .cv-block h3, .cv-list li, .chips, .cv-note, .cv-text, .stat');
   if (calm || !hasIO) {
     targets.forEach(function (el) { el.classList.add('in'); });
   } else {
@@ -60,7 +60,15 @@
     document.querySelectorAll('[data-count]').forEach(function (el) { co.observe(el); });
   }
 
-  // 4) 인용 수
+  // 4) 인용 수 — 논문 페이지는 논문마다, 첫 페이지 합계는 #total-cites 의 data-dois 로
+  var tc = document.getElementById('total-cites');
+  if (tc && tc.getAttribute('data-dois')) {
+    tc.getAttribute('data-dois').split(' ').forEach(function (d) {
+      var s = document.createElement('span');
+      s.className = 'cites'; s.hidden = true; s.setAttribute('data-doi', d);
+      document.body.appendChild(s);
+    });
+  }
   var cites = document.querySelectorAll('.cites[data-doi]');
   var total = 0, done = 0;
   cites.forEach(function (el) {
@@ -125,16 +133,9 @@
     });
   });
 
-  // 7) 위 메뉴
+  // 7) 위 메뉴 — 지금 페이지 밑줄은 각 HTML 의 class="active" 로 표시한다. 여기서는 스크롤 그림자만
   var nav = document.querySelector('nav.top');
-  var links = document.querySelectorAll('nav.top ul a');
-  var sections = Array.prototype.map.call(links, function (a) { return document.querySelector(a.getAttribute('href')); });
-  function onScroll() {
-    nav.classList.toggle('scrolled', window.scrollY > 8);
-    var cur = -1;
-    sections.forEach(function (s, i) { if (s && s.getBoundingClientRect().top < 120) cur = i; });
-    links.forEach(function (a, i) { a.classList.toggle('active', i === cur); });
-  }
+  function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 8); }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 })();
