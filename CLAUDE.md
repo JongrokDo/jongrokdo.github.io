@@ -29,8 +29,8 @@
 | 파일 | 무엇 |
 |---|---|
 | `index.html` | Home — 소개·사진, 요약 숫자, 소식(News). 인용 합계는 `#total-cites` 의 `data-dois`(논문 DOI 를 빈칸으로 이은 것)로 받는다 — 논문을 더하면 여기에도 DOI 를 더한다 |
-| `publications.html` | Publications — 그림 없이 한 줄씩 간단한 번호 목록(종록 2026-12-10). 최신이 위, 번호는 오래된 것이 [1]. `[n] 저자(성 + 이름 첫 글자, 본인 <b>Do J</b>). "제목"(DOI 링크) 저널약자 권 (호), 쪽 (연도)`. 아래에 학회 초록. 논문마다 `<li id="<이름>">` |
-| `cv.html` | CV — Positions·Education·Service(카투사 2010–2012, 종록 2026-12-10)·Talks·Posters·Skills(종록 CV 2025-01 판을 웹 양식으로 옮긴 것) |
+| `publications.html` | Publications — 그림 없이 한 줄씩 간단한 번호 목록(종록 2026-12-10). 최신이 위, 번호는 오래된 것이 [1]. `[n] 저자(성 + 이름 첫 글자, 본인 <b>Do J</b>). "제목"(DOI 링크) 저널약자 권 (호), 쪽 (연도)`. 학회 초록은 두지 않는다(종록 2026-12-10, 발표는 CV 에만). 논문마다 `<li id="<이름>">` |
+| `cv.html` | CV — Positions·Education·Service(카투사 2010–2012, 종록 2026-12-10)·Talks·Posters(종록 CV 2025-01 판을 웹 양식으로 옮긴 것) |
 | `style.css` | 모양 — 색·글꼴·간격. 색은 맨 위 `:root` 변수에서 바꾼다(밝은 화면·어두운 화면 둘 다) |
 | `main.js` | 작은 기능 — 바깥 링크 새 탭, 스크롤하면 떠오르기, 숫자 올라가기, 논문 인용 수(OpenAlex 에서 열 때마다 받음), 위 메뉴 아래 선. 대상은 CSS 선택자로 자동으로 잡으니 글을 더해도 손댈 필요 없다 |
 | `favicon.svg` | 브라우저 탭 아이콘 |
@@ -71,7 +71,7 @@ GitHub Pages 설정: 저장소 Settings → Pages → 「Deploy from a branch」
   - 제1저자면 `<span class="first">First author</span>`, 프리프린트면 `<span class="kind">Preprint</span>`
   - 위 요약 숫자(`data-count`)와 소식(News) 한 줄도 같이 고친다 본인 이름은 `<b>Jongrok Do</b>`. 제1저자·공동 제1저자 표시는 종록이 원할 때 저자 이름 뒤 `*` 와 목록 아래 설명 한 줄로 한다. 프리프린트는 `bioRxiv` 링크로 같은 모양에 넣는다.
 - **사진 넣기:** 사진 파일을 `images/profile.jpg` 로 저장하고 `index.html` 의 `<img src="images/profile.jpg?v=N">` 숫자를 올린다. 사진은 종록이나 길록이 고른 것만 넣는다.
-- **학회 발표 추가:** `cv.html` 의 Talks(구두)·Posters 목록 맨 위에 `<li>` 한 줄. 초록이 학술지에 실린 것(예: VSS → Journal of Vision)은 `publications.html` 아래 `Conference abstracts` 에도 한 줄. 발표 자료(슬라이드·포스터 PDF)가 생기면 `files/` 에 두고 제목을 그 파일로 링크한다(공개해도 되는 것만).
+- **학회 발표 추가:** `cv.html` 의 Talks(구두)·Posters 목록 맨 위에 `<li>` 한 줄. 발표 자료(슬라이드·포스터 PDF)가 생기면 `files/` 에 두고 제목을 그 파일로 링크한다(공개해도 되는 것만).
 - **CV:** `cv.html` 에 웹 양식으로 옮겨 두었다. 논문은 CV 에 다시 쓰지 않는다(Publications 와 겹침). 종록의 CV PDF 에는 전화번호·주소가 있어 그대로 올리지 않는다 — PDF 를 올리려면 그것들을 뺀 판을 종록에게 받는다.
 - **소식(News):** `index.html` 의 `<ul class="news">` 맨 위에 `<li>` 하나(날짜 + 한 줄). 6개 넘으면 오래된 것부터 지운다.
 - **깃허브 링크:** 지금은 공개 코드가 없어 위 링크 줄에 깃허브를 넣지 않았다(빈 저장소로 가면 손해). 분석 코드를 공개하면 Google Scholar·ORCID 옆에 더한다.
@@ -92,7 +92,6 @@ GitHub Pages 설정: 저장소 Settings → Pages → 「Deploy from a branch」
 ## 종록 확인 필요(2026-12-10 기준)
 
 - 버클리 직함(박사후연구원 등) — 시작은 2027년(종록 2026-12-10). 센터 이름은 IBS Center for Memory and Glioscience(예전 Center for Cognition and Sociality, 소개에 한 번만 예전 이름 병기)
-- `publications.html` 학회 초록의 2015 한국심리학회 항목: 스칼라 제목(Recognition memory and neural pattern similarity…)과 CV 제목(Recollection of episodes and multivoxel pattern similarity…)이 다르다 — 같은 발표인지
 - 공개해도 되는 발표 슬라이드·포스터
 - 새 모양을 넣으면 PC 폭·폰 폭 둘 다 본다.
 
