@@ -161,6 +161,20 @@ button.thumb { cursor: zoom-in; }
 .pubs > li:target { animation: flash 1.6s ease-out; }
 @keyframes flash { from { background: var(--accent-soft); } to { background: transparent; } }
 
+/* 논문 페이지 — 한 줄씩 간단한 목록 */
+.plist-h { margin: 30px 0 8px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.plist { list-style: none; margin: 0; padding: 0; }
+.plist li { display: grid; grid-template-columns: 40px 1fr; gap: 8px; padding: 12px 0; border-bottom: 1px dashed var(--line); font-size: 15px; line-height: 1.65; color: var(--muted); }
+.plist li:last-child { border-bottom: 0; }
+.plist .n { color: var(--accent); font-weight: 600; font-size: 14px; padding-top: 1px; }
+.plist b { color: var(--ink); font-weight: 600; }
+.plist a { color: var(--ink); font-weight: 600; }
+.plist a:hover { color: var(--accent); }
+.plist i { color: var(--ink); }
+.plist .pk { font-size: 11.5px; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 1px 8px; border-radius: 999px; margin-left: 4px; }
+.plist-more { margin-top: 18px; }
+.plist li:target { animation: flash 1.6s ease-out; }
+
 /* CV */
 .cv-block { margin: 0 0 34px; }
 .cv-block h3 { margin: 0 0 14px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }

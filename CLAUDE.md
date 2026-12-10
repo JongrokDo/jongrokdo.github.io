@@ -30,7 +30,7 @@
 |---|---|
 | `index.html` | Home — 소개·사진, 요약 숫자, 소식(News). 인용 합계는 `#total-cites` 의 `data-dois`(논문 DOI 를 빈칸으로 이은 것)로 받는다 — 논문을 더하면 여기에도 DOI 를 더한다 |
 | `research.html` | Research — 큰 질문 한 단락 + 주제 카드(`<div class="rtopic">`: 설명, 그 주제 논문 제목 목록, 대표 그림 하나). 논문 제목은 `publications.html#<이름>` 으로 이어진다 |
-| `publications.html` | Publications — 모든 논문을 최신순 한 목록으로(그림·요약·초록·링크·인용 수), 아래에 학회 초록. 논문마다 `<li id="<이름>">` |
+| `publications.html` | Publications — 그림 없이 한 줄씩 간단한 번호 목록(종록 2026-12-10). 최신이 위, 번호는 오래된 것이 [1]. `[n] 저자(성 + 이름 첫 글자, 본인 <b>Do J</b>). "제목"(DOI 링크) 저널약자 권 (호), 쪽 (연도)`. 아래에 학회 초록. 논문마다 `<li id="<이름>">` |
 | `cv.html` | CV — Positions·Education·Talks·Posters·Skills(종록 CV 2025-01 판을 웹 양식으로 옮긴 것) |
 | `style.css` | 모양 — 색·글꼴·간격. 색은 맨 위 `:root` 변수에서 바꾼다(밝은 화면·어두운 화면 둘 다) |
 | `main.js` | 작은 기능 — 바깥 링크 새 탭, 스크롤하면 떠오르기, 숫자 올라가기, 논문 인용 수(OpenAlex 에서 열 때마다 받음), 그림 누르면 크게 보기 창, 위 메뉴 그림자. 대상은 CSS 선택자로 자동으로 잡으니 글을 더해도 손댈 필요 없다 |
@@ -66,7 +66,8 @@ GitHub Pages 설정: 저장소 Settings → Pages → 「Deploy from a branch」
 
 ## 자주 하는 일
 
-- **논문 추가:** `publications.html` 의 `<ol class="pubs">` 에서 날짜 순서에 맞는 자리(보통 맨 위)에 기존 `<li id="…">` 하나를 복사해 넣고 바꾼다(`id` 는 `저널약자+연도`). 그리고 `research.html` 의 맞는 주제(지금 둘: 생쥐 행동·신경회로, 사람 EEG) `Papers` 목록에 제목 한 줄, `index.html` 의 요약 숫자·`data-dois`·소식 한 줄도 같이 고친다. 새 주제가 생기면 `research.html` 에 `<div class="rtopic">` 묶음을 하나 더 만든다.
+- **논문 추가:** `publications.html` 의 첫 `<ol class="plist">` 맨 위에 기존 `<li id="…">` 한 줄을 복사해 넣고 바꾼다(`id` 는 `저널약자+연도`, 번호는 하나 올린다). 프리프린트는 끝에 `<span class="pk">Preprint</span>`. 그리고 `research.html` 의 맞는 주제(지금 둘: 생쥐 행동·신경회로, 사람 EEG) `Papers` 목록에 제목 한 줄, `index.html` 의 요약 숫자·`data-dois`·소식 한 줄도 같이 고친다. 새 주제가 생기면 `research.html` 에 `<div class="rtopic">` 묶음을 하나 더 만든다.
+  - (아래 그림·요약·초록 규칙은 `research.html` 의 주제 대표 그림과, 예전 그림 목록 모양을 되살릴 때만 쓴다. 예전 모양은 git 기록 `2fe7964` 의 publications.html 에 있다)
   - 그림: 논문에서 가장 중요한 그림(보통 Figure 1 이나 그래픽 초록). 미리보기는 대표 부분을 3:2 안팎으로 잘라 가로 720~900px, 전체는 가로 1600px 이하 JPG. `data-caption` 에 그림 제목 한 줄과 `© 저자, 저널 연도, 라이선스` 를 쓴다. 라이선스가 재사용을 막으면(bioRxiv 「no reuse」 등) 그림 대신 글자 타일(`thumb tile`)을 둔다
   - 제목·저자(본인은 `<b>Jongrok Do</b>`)·저널·연도·DOI, `.tldr` 에 쉬운 영어 한두 문장 요약, Paper·PDF·Scholar 링크(Scholar 는 검색 결과가 아니라 종록 스칼라 프로필의 그 논문 상세 페이지 `citations?view_op=view_citation&…&citation_for_view=87flz6gAAAAJ:<논문 id>` — 프로필 논문 목록에서 그 논문을 눌러 주소를 복사한다. 프로필에 아직 없으면 버튼을 뺀다), `.cites` 의 `data-doi`(인용 수 자동), 오픈 라이선스 논문이면 `<details class="abs">` 에 초록 원문
   - 제1저자면 `<span class="first">First author</span>`, 프리프린트면 `<span class="kind">Preprint</span>`
