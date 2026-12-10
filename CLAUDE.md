@@ -85,6 +85,7 @@ GitHub Pages 설정: 저장소 Settings → Pages → 「Deploy from a branch」
 - 색: 흰 바탕, 글자 검정(`--ink`)·회색(`--muted`·`--faint`), 링크만 남색(`--accent`) 하나. 어두운 화면(`prefers-color-scheme: dark`)으로 바꾸지 않는다 — 언제나 흰 바탕.
 - 장식을 더하지 않는다: 그라데이션·그림자·배경 무늬·색 띠·알약 모양 버튼·아이콘 남발 없이, 구분은 가는 회색 선과 여백으로만.
 - 글꼴은 제목 `Source Serif 4`, 본문 `Inter`(구글 폰트). 본문 폭은 880px 까지. 760px 아래에서는 한 줄로 쌓인다.
+- 소개의 중심은 **Neuropixels**(종록이 전문가이고 가장 내세우는 것, 종록 2026-12-10). 사람 EEG 는 지나온 이력으로 뒤에 짧게만 쓴다.
 - 종록이 만든 훈련 장치는 「automated behavior」 라고 쓰지 않는다. 사람 손 없이 굴러가는 것(자동화)이 핵심이고, 생쥐가 홈케이지에서 스스로 head-fix 하고 원하는 만큼 훈련한다: 이름은 종록이 정한 「automated home-cage training system」 으로 쓴다(종록 2026-12-10).
 - 생쥐·사람, Neuropixels·EEG 를 나란히 쓸 때는 언제나 생쥐(mouse)·Neuropixels 를 먼저 쓴다(종록 2026-12-10).
 - 연도·날짜는 왼쪽 회색 칸, 내용은 오른쪽(소식·CV 모두 같은 꼴).
