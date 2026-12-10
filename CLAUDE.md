@@ -30,7 +30,7 @@
 |---|---|
 | `index.html` | Home — 소개·사진, 요약 숫자, 소식(News). 인용 합계는 `#total-cites` 의 `data-dois`(논문 DOI 를 빈칸으로 이은 것)로 받는다 — 논문을 더하면 여기에도 DOI 를 더한다 |
 | `publications.html` | Publications — 그림 없이 한 줄씩 간단한 번호 목록(종록 2026-12-10). 최신이 위, 번호는 오래된 것이 [1]. `[n] 저자(성 + 이름 첫 글자, 본인 <b>Do J</b>). "제목"(DOI 링크) 저널약자 권 (호), 쪽 (연도)`. 아래에 학회 초록. 논문마다 `<li id="<이름>">` |
-| `cv.html` | CV — Positions·Education·Talks·Posters·Skills(종록 CV 2025-01 판을 웹 양식으로 옮긴 것) |
+| `cv.html` | CV — Positions·Education·Service(카투사 2010–2012, 종록 2026-12-10)·Talks·Posters·Skills(종록 CV 2025-01 판을 웹 양식으로 옮긴 것) |
 | `style.css` | 모양 — 색·글꼴·간격. 색은 맨 위 `:root` 변수에서 바꾼다(밝은 화면·어두운 화면 둘 다) |
 | `main.js` | 작은 기능 — 바깥 링크 새 탭, 스크롤하면 떠오르기, 숫자 올라가기, 논문 인용 수(OpenAlex 에서 열 때마다 받음), 그림 누르면 크게 보기 창, 위 메뉴 그림자. 대상은 CSS 선택자로 자동으로 잡으니 글을 더해도 손댈 필요 없다 |
 | `favicon.svg` | 브라우저 탭 아이콘 |
