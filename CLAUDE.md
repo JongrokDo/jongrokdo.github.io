@@ -70,7 +70,7 @@ GitHub Pages 설정: 저장소 Settings → Pages → 「Deploy from a branch」
   - 제목·저자(본인은 `<b>Jongrok Do</b>`)·저널·연도·DOI, `.tldr` 에 쉬운 영어 한두 문장 요약, Paper·PDF·Scholar 링크(Scholar 는 검색 결과가 아니라 종록 스칼라 프로필의 그 논문 상세 페이지 `citations?view_op=view_citation&…&citation_for_view=87flz6gAAAAJ:<논문 id>` — 프로필 논문 목록에서 그 논문을 눌러 주소를 복사한다. 프로필에 아직 없으면 버튼을 뺀다), `.cites` 의 `data-doi`(인용 수 자동), 오픈 라이선스 논문이면 `<details class="abs">` 에 초록 원문
   - 제1저자면 `<span class="first">First author</span>`, 프리프린트면 `<span class="kind">Preprint</span>`
   - 위 요약 숫자(`data-count`)와 소식(News) 한 줄도 같이 고친다 본인 이름은 `<b>Jongrok Do</b>`. 제1저자·공동 제1저자 표시는 종록이 원할 때 저자 이름 뒤 `*` 와 목록 아래 설명 한 줄로 한다. 프리프린트는 `bioRxiv` 링크로 같은 모양에 넣는다.
-- **사진 넣기:** 사진 파일을 `images/profile.jpg` 로 저장하고 `index.html` 의 `<img src="images/profile.jpg?v=N">` 숫자를 올린다. 사진은 종록이나 길록이 고른 것만 넣는다.
+- **사진 넣기:** 사진 파일을 `images/profile.jpg` 로 저장하고 `index.html` 의 `<img src="images/profile.jpg?v=N">` 숫자와, 세 페이지 `og:image`(카톡·슬랙 링크 미리보기 사진) 주소의 `?v=N` 숫자를 같이 올린다. 카톡은 미리보기를 오래 기억하므로 바꾼 뒤 카카오 공유 디버거(https://developers.kakao.com/tool/debugger/sharing)에서 주소를 넣고 「캐시 초기화」를 누른다(카카오 계정 로그인 필요, 종록이 한다). 사진은 종록이나 길록이 고른 것만 넣는다.
 - **학회 발표 추가:** `cv.html` 의 Talks(구두)·Posters 목록 맨 위에 `<li>` 한 줄. 발표 자료(슬라이드·포스터 PDF)가 생기면 `files/` 에 두고 제목을 그 파일로 링크한다(공개해도 되는 것만).
 - **CV:** `cv.html` 에 웹 양식으로 옮겨 두었다. 논문은 CV 에 다시 쓰지 않는다(Publications 와 겹침). 종록의 CV PDF 에는 전화번호·주소가 있어 그대로 올리지 않는다 — PDF 를 올리려면 그것들을 뺀 판을 종록에게 받는다.
 - **소식(News):** `index.html` 의 `<ul class="news">` 맨 위에 `<li>` 하나(날짜 + 한 줄). 6개 넘으면 오래된 것부터 지운다.
