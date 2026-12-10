@@ -76,8 +76,8 @@ KO = [  # (영어, 한국어) — 긴 것부터 바꾼다
     ('Korean Society for Brain and Neural Sciences', '한국뇌신경과학회 학술대회'),
     ('Icarus Seminar, Department of Physiology, Seoul National University', '서울대학교 생리학교실 이카루스(Icarus) 세미나'),
     ('31st FAOBMB Conference &amp; KSBMB International Conference', '제31차 FAOBMB 학술대회 및 한국생화학분자생물학회 국제학술대회'),
-    ('IBS Center for Memory and Glioscience Workshop, IBS Headquarters', 'IBS 기억및교세포연구단 워크숍, IBS 본원'),
-    ('IBS Center for Cognition and Sociality Workshop, IBS Headquarters', 'IBS 인지및사회성연구단 워크숍, IBS 본원'),
+    ('IBS Center for Memory and Glioscience Workshop, IBS Headquarters', 'IBS 기억 및 교세포 연구단 워크숍, IBS 본원'),
+    ('IBS Center for Cognition and Sociality Workshop, IBS Headquarters', 'IBS 인지 및 사회성 연구단 워크숍, IBS 본원'),
     ('IBS Life Science Institute Symposium, IBS Headquarters', 'IBS Life Science Institute 심포지엄, IBS 본원'),
     ('Society for Neuroscience Annual Meeting (Neuroscience 2026)', '북미신경과학회(Society for Neuroscience) 연례학술대회 Neuroscience 2026'),
     ('Society for Neuroscience Annual Meeting (Neuroscience 2025)', '북미신경과학회(Society for Neuroscience) 연례학술대회 Neuroscience 2025'),
@@ -114,7 +114,7 @@ def page_ko(body):
             '<style>' + CSS + KO_CSS + ' h1, h2 { font-family: "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; font-weight: 700; }</style></head><body>'
             '<header><h1>연구실적목록</h1><table class="meta">'
             '<tr><td>성명</td><td>도종록 (Jongrok Do)</td></tr>'
-            '<tr><td>소속</td><td>기초과학연구원(IBS) 기억및교세포연구단, 박사후연구원</td></tr>'
+            '<tr><td>소속</td><td>기초과학연구원(IBS) 기억 및 교세포 연구단, 박사후연구원</td></tr>'
             '<tr><td>이메일</td><td>' + EMAIL + '</td></tr></table></header>'
             + body + '<div class="updated">' + f'{d.year}년 {d.month}월 기준' + '</div></body></html>')
 KO_LEGEND = '<p class="legend">* 제1저자(공동 제1저자 포함) · # 교신저자</p>'
