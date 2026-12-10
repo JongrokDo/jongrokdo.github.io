@@ -44,7 +44,7 @@ nav.top ul a.active { color: var(--ink); font-weight: 600; }
 .links small, footer .mail small { color: var(--faint); }
 .links svg { width: 15px; height: 15px; color: var(--muted); }
 
-.photo-btn img { display: block; width: 300px; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 4px; }
+.photo-btn img { display: block; width: 300px; aspect-ratio: 827 / 1063; object-fit: cover; border-radius: 4px; }  /* 증명사진 원래 비율 그대로(자르지 않음) */
 
 /* ===== 요약 숫자 ===== */
 .stats .wrap { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 0; margin-top: 8px; }
