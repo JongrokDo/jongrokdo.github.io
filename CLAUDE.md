@@ -36,6 +36,7 @@
 | `favicon.svg` | 브라우저 탭 아이콘 |
 | `images/profile.jpg` | 프로필 사진. 지금은 종록이 준 증명사진(IMG_7226.JPG 827×1063, 2026-12-10). 종록 「더 잘라내지 않아도 돼」 — 자르지 않고 원래 비율 그대로, style.css 의 `.photo-btn img` aspect-ratio 를 `827 / 1063` 으로 맞춤(PC 가로 300px). 바꿀 때도 긴 쪽 900~1100px 안팎, 300KB 이하로 맞추고 aspect-ratio 를 사진 비율에 맞춘다. 없으면 「JD」 동그라미가 대신 나온다 |
 | `images/photos/` | 첫 페이지 News 아래 Photos 구역의 학회 발표 사진(종록 2026-12-10). 보이는 사진은 가로 1200×800(3:2) JPG, 한 장 300KB 이하, 최신이 앞. 사진을 누르면 같은 페이지 안 크게 보기 창에 원본(자르지 않은 전체, 긴 쪽 2400px 이하)이 뜬다: `images/photos/full/` 에 같은 이름으로 둔다(종록 2026-12-10). `ksbns2026.jpg` = K-Brain 2026(KSBNS) 대전, 종록 IMG_4686 에서 3:2 로 자름 · `ksbns2024.jpg` = KSBNS 2024 경주, 종록 IMG_7867(4000×2667)에서 종록이 가운데 크게 보이게 x1168·y700 부터 1950×1300 으로 자름(종록 「작게 나온다, 나를 중심으로」 → 「조금 더 왼쪽에」 → 「너무 확대해서 청중이 안 보인다」 → 「가운데와 왼쪽 1/3 의 딱 중간」 — 종록은 가로 42% 쯤, 아래에 청중). 더할 때는 `index.html` 의 `<div class="photos">` 에 `<figure><a href="images/photos/full/…" data-full="images/photos/full/…" data-caption="설명 · 날짜"><img …></a><figcaption>…` 하나(날짜 + 한 줄 설명). `data-full` 이 있어야 창이 뜬다 |
+| `robots.txt`·`sitemap.xml` | 구글 등 검색엔진 안내(2026-12-10, 종록 「구글에 이름을 쳐도 안 나온다」). 페이지를 더하거나 빼면 `sitemap.xml` 의 `<url>` 도 같이 고친다. 세 페이지 `<head>` 에 `rel="canonical"`, `index.html` 에 사람 정보(JSON-LD `Person`: 이름·소속·Scholar·ORCID)가 있다 — 소속이 바뀌면 여기도 고친다. 구글 서치 콘솔 등록은 종록 구글 계정으로 한다 |
 | `.nojekyll` | GitHub Pages 가 Jekyll 변환 없이 파일을 그대로 내보내게 한다. 지우지 않는다 |
 | `README.md` | 저장소 첫 화면 설명(영어 한 줄) |
 
