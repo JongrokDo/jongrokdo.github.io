@@ -75,7 +75,7 @@ GitHub Pages 설정: 저장소 Settings → Pages → 「Deploy from a branch」
 - **CV:** `cv.html` 에 웹 양식으로 옮겨 두었다. 논문은 CV 에 다시 쓰지 않는다(Publications 와 겹침). 종록의 CV PDF 에는 전화번호·주소가 있어 그대로 올리지 않는다 — PDF 를 올리려면 그것들을 뺀 판을 종록에게 받는다.
 - **소식(News):** `index.html` 의 `<ul class="news">` 맨 위에 `<li>` 하나(날짜 + 한 줄). 6개 넘으면 오래된 것부터 지운다.
 - **깃허브 링크:** 지금은 공개 코드가 없어 위 링크 줄에 깃허브를 넣지 않았다(빈 저장소로 가면 손해). 분석 코드를 공개하면 Google Scholar·ORCID 옆에 더한다.
-- **연락처:** 메일은 긁어 가는 스팸 봇을 피하려고 `X@gmail.com (X = jongrok.do)` 처럼 적고 `mailto:` 링크를 걸지 않는다(종록 2026-12-10). `index.html` 위 링크 줄과 세 페이지 맨 아래에 있다. 버클리 메일이 생기면 같은 꼴(`X@berkeley.edu (X = …)`)로 모두 바꾼다.
+- **연락처:** 메일은 긁어 가는 스팸 봇을 피하려고 `X@ibs.re.kr (X = jongrokdo)` 처럼(종록 2026-12-10, 예전 gmail 에서 바꿈) 적고 `mailto:` 링크를 걸지 않는다(종록 2026-12-10). `index.html` 위 링크 줄과 세 페이지 맨 아래에 있다. 버클리 메일이 생기면 같은 꼴(`X@berkeley.edu (X = …)`)로 모두 바꾼다.
 
 ## 모양 원칙
 
@@ -93,7 +93,6 @@ GitHub Pages 설정: 저장소 Settings → Pages → 「Deploy from a branch」
 ## 종록 확인 필요(2026-12-10 기준)
 
 - 버클리 직함(박사후연구원 등) — 시작은 2027년(종록 2026-12-10). 센터 이름은 IBS Center for Memory and Glioscience(예전 Center for Cognition and Sociality, 소개에 한 번만 예전 이름 병기)
-- 교신저자 미확인: 프리프린트(bioRxiv 2026), J Neurosci 2022. iScience 2024 는 원문에 Kim YJ 가 교신(∗)이지만 메일은 종록 주소라 종록에게 확인
 - `publications.html` 학회 초록의 2015 한국심리학회 항목: 스칼라 제목(Recognition memory and neural pattern similarity…)과 CV 제목(Recollection of episodes and multivoxel pattern similarity…)이 다르다 — 같은 발표인지
 - 공개해도 되는 발표 슬라이드·포스터
 - 새 모양을 넣으면 밝은 화면·어두운 화면(`prefers-color-scheme: dark`)·폰 폭 셋 다 본다.
