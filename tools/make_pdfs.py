@@ -59,7 +59,7 @@ def sec(h, title):
     b = block(title)
     return ('<h2>' + h + '</h2>' + b) if b else ''
 
-cv_body = (sec('Positions', 'Positions') + sec('Education', 'Education') + sec('Military Service', 'Service')
+cv_body = (sec('Positions', 'Positions') + sec('Education', 'Education') + sec('Service', 'Service')
            + sec('Awards &amp; Honors', 'Awards &amp; Honors') + sec('Teaching', 'Teaching')
            + '<h2>Publications</h2>' + LEGEND + plist
            + sec('Invited Talks', 'Invited Talks') + sec('Talks', 'Talks') + sec('Posters', 'Posters'))
