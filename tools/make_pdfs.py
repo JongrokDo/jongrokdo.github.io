@@ -1,5 +1,5 @@
 """CV·연구실적목록 PDF 만들기 — cv.html·publications.html 의 내용을 그대로 옮겨 A4 PDF 두 개로.
-쓰는 법(저장소 폴더에서):  python3 tools/make_pdfs.py [저장할 폴더]   (폴더를 안 주면 ~/Downloads)
+쓰는 법(저장소 폴더에서):  python3 tools/make_pdfs.py [저장할 폴더] [이름 뒤 붙일 말, 예: _v2]   (폴더를 안 주면 ~/Downloads)
 결과: CV_도종록.pdf(영어), 연구실적목록_도종록.pdf(한국어 — 종록 2026-12-10 「연구실적목록은 한글로」, 논문 제목·저자는 원문 그대로)
 맥의 Google Chrome 으로 인쇄한다. 새 학회·장소가 생기면 아래 KO 표에 한국어 이름을 더한다(없으면 영어 그대로 나온다).
 PDF 맨 위에는 이름·소속·메일만 둔다(종록 2026-12-10: 홈페이지·ORCID·Scholar 는 빼기). 전화번호·주소는 넣지 않는다."""
@@ -7,6 +7,7 @@ import os, re, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.expanduser(sys.argv[1] if len(sys.argv) > 1 else '~/Downloads')
+SUFFIX = sys.argv[2] if len(sys.argv) > 2 else ''  # 예: _v2 → CV_도종록_v2.pdf (예전 파일을 덮어쓰지 않게)
 CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 AFFIL = 'Postdoctoral Researcher · IBS Center for Memory and Glioscience, Institute for Basic Science, Daejeon, South Korea'
 EMAIL = 'jongrokdo@ibs.re.kr'
@@ -59,6 +60,7 @@ def sec(h, title):
     return ('<h2>' + h + '</h2>' + b) if b else ''
 
 cv_body = (sec('Positions', 'Positions') + sec('Education', 'Education') + sec('Military Service', 'Service')
+           + sec('Awards &amp; Honors', 'Awards &amp; Honors') + sec('Teaching', 'Teaching')
            + '<h2>Publications</h2>' + LEGEND + plist
            + sec('Invited Talks', 'Invited Talks') + sec('Talks', 'Talks') + sec('Posters', 'Posters'))
 pub_body = ('<h2>Journal Articles &amp; Preprints</h2>' + LEGEND + plist
@@ -81,6 +83,7 @@ KO = [  # (영어, 한국어) — 긴 것부터 바꾼다
     ('IBS Life Science Institute Symposium, IBS Headquarters', 'IBS Life Science Institute 심포지엄, IBS 본원'),
     ('Society for Neuroscience Annual Meeting (Neuroscience 2026)', '북미신경과학회(Society for Neuroscience) 연례학술대회 Neuroscience 2026'),
     ('Society for Neuroscience Annual Meeting (Neuroscience 2025)', '북미신경과학회(Society for Neuroscience) 연례학술대회 Neuroscience 2025'),
+    ('Department of Psychology, Yonsei University', '연세대학교 심리학과'),
     ('Korean Society for Cognitive and Biological Psychology', '한국인지및생물심리학회 학술대회'),
     ('Annual Conference of the Korean Psychological Association', '한국심리학회 연차학술대회'),
     ('Annual Meeting of the Korean Society for Cognitive Science', '한국인지과학회 학술대회'),
@@ -126,7 +129,7 @@ tmp = tempfile.mkdtemp()
 for name, html in [('CV_도종록', page('CV - Jongrok Do', 'Jongrok Do', cv_body)),
                    ('연구실적목록_도종록', page_ko(ko_body))]:
     src = os.path.join(tmp, 'p.html'); open(src, 'w', encoding='utf-8').write(html)
-    out = os.path.join(OUT, name + '.pdf')
+    out = os.path.join(OUT, name + SUFFIX + '.pdf')
     subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--no-pdf-header-footer', '--virtual-time-budget=6000',
                     '--print-to-pdf=' + out, 'file://' + src], check=True, capture_output=True)
     print(out)
