@@ -9,7 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.expanduser(sys.argv[1] if len(sys.argv) > 1 else '~/Downloads')
 SUFFIX = sys.argv[2] if len(sys.argv) > 2 else ''  # 예: _v2 → CV_도종록_v2.pdf (예전 파일을 덮어쓰지 않게)
 CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-AFFIL = 'Postdoctoral Researcher · IBS Center for Memory and Glioscience, Institute for Basic Science, Daejeon, South Korea'
+AFFIL = 'Postdoctoral Researcher · Center for Memory and Glioscience, Institute for Basic Science, Daejeon, South Korea'
 EMAIL = 'jongrokdo@ibs.re.kr'
 
 cv = open(os.path.join(ROOT, 'cv.html'), encoding='utf-8').read()
